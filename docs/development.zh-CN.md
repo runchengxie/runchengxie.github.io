@@ -4,7 +4,7 @@
 
 ## 安装与命令
 
-使用 `package.json` 声明的 Node.js 22.18.0 或更新版本，以及 `pnpm@11.17.0`。以下命令均从仓库根目录执行。
+使用 `package.json` 声明的 Node.js 22.23.4 或更新版本，以及 `pnpm@11.17.0`。以下命令均从仓库根目录执行。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,9 +59,13 @@ categories: [投资, 案例研究]
 
 ## CI 与部署
 
-`.github/workflows/pages.yml` 保留 Astro action 的构建、产物上传及后续 Chromium 检查，并增加独立 job，使用精确的 Node 22.18.0、严格的引擎校验和冻结锁文件执行完整构建、浏览器检查和依赖审计。两个 job 都通过后才能部署，只有 Astro action 的构建会上传部署产物。PR 只构建和测试，不部署。向 `main` 推送和手动运行 workflow 时，后续的 Pages job 可以执行部署。
+`.github/workflows/pages.yml` 保留 Astro action 的构建、产物上传及后续 Chromium 检查，并增加独立 job，使用精确的 Node 22.23.4、严格的引擎校验和冻结锁文件执行完整构建、浏览器检查和依赖审计。两个 job 都通过后才能部署，只有 Astro action 的构建会上传部署产物。PR 只构建和测试，不部署。向 `main` 推送和手动运行 workflow 时，后续的 Pages job 可以执行部署。
 
 `dist/`、`.astro/` 和 `node_modules/` 是已忽略的生成目录。不要提交构建产物、凭据、原始研究数据或浏览器诊断文件。源码或文档 PR 本身不能证明线上部署已通过验证。
+
+如果重跑因同一个 workflow run 中存在多个 `github-pages` 产物而失败，请针对同一已审查提交新建 workflow run。确认两个验证 job 均通过，并确认后续部署成功。Astro action 使用固定的产物名，目前没有提供命名参数。重跑 job 可能让同一个 run 保留多个产物。
+
+回退动效测试要求在减少动态效果或禁用 JavaScript 时，标题动画数量为零。失败信息包含浏览器版本、媒体偏好、动画目标和时间参数。此前一次 CI 失败记录了六个动画，同一源码重跑后通过，原因仍待查明。新建运行前请保留首次失败的诊断信息。
 
 ## 配置文件
 

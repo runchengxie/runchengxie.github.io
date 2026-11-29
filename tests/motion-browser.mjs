@@ -44,12 +44,33 @@ export async function verifyMotion({browser,origin}) {
  await page.goto(`${origin}/zh/about/`);await page.goBack();await page.waitForTimeout(450);
  assert.equal(await page.locator('[data-home-cover]').isVisible(),false);
  await context.close();
- for(const reduced of [true,false]){
-  const fallback=await browser.newContext({reducedMotion:reduced?'reduce':'no-preference',javaScriptEnabled:reduced});
+ for(const options of [
+  {reducedMotion:'reduce',javaScriptEnabled:true},
+  {reducedMotion:'reduce',javaScriptEnabled:false},
+  {reducedMotion:'no-preference',javaScriptEnabled:false},
+ ]){
+  const fallback=await browser.newContext(options);
   const plain=await fallback.newPage();await plain.goto(`${origin}/en/`);
   assert.equal(await plain.locator('[data-home-cover]').isVisible(),false);
   assert.equal(await plain.locator('h1').isVisible(),true);
-  assert.equal(await plain.evaluate(()=>document.querySelector('h1').getAnimations().length),0);
+  const motion=await plain.locator('h1').evaluate(heading=>({
+   reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
+   homeMotion:document.documentElement.getAttribute('data-home-motion'),
+   readyState:document.readyState,
+   visibility:document.visibilityState,
+   headingAnimation:getComputedStyle(heading).animation,
+   animations:heading.getAnimations().map(animation=>({
+    type:animation.constructor.name,
+    name:animation.animationName,
+    property:animation.transitionProperty,
+    state:animation.playState,
+    currentTime:animation.currentTime,
+    target:animation.effect?.target?.outerHTML?.slice(0,500),
+    pseudoElement:animation.effect?.pseudoElement,
+    timing:animation.effect?.getComputedTiming(),
+   })),
+  }));
+  assert.equal(motion.animations.length,0,`fallback heading must have no animations: ${JSON.stringify({options,browser:browser.version(),...motion})}`);
   await fallback.close();
  }
  const blocked=await browser.newContext();

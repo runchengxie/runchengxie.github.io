@@ -4,7 +4,7 @@
 
 ## Setup and commands
 
-Use Node.js 22.18.0 or newer and `pnpm@11.17.0`, as declared in `package.json`. Run commands from the repository root.
+Use Node.js 22.23.4 or newer and `pnpm@11.17.0`, as declared in `package.json`. Run commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,9 +59,13 @@ Article body.
 
 ## CI and deployment
 
-`.github/workflows/pages.yml` keeps the Astro action build and artifact upload, followed by Chromium checks. A separate job uses exactly Node 22.18.0, strict engine validation and the frozen lockfile to run the full build, browser checks and dependency audit. Both jobs must pass before Pages can deploy; only the Astro action build uploads the deployment artifact. Pull requests build and test without deploying. Pushes to `main` and manual workflow runs can deploy through the dependent Pages job.
+`.github/workflows/pages.yml` keeps the Astro action build and artifact upload, followed by Chromium checks. A separate job uses exactly Node 22.23.4, strict engine validation and the frozen lockfile to run the full build, browser checks and dependency audit. Both jobs must pass before Pages can deploy; only the Astro action build uploads the deployment artifact. Pull requests build and test without deploying. Pushes to `main` and manual workflow runs can deploy through the dependent Pages job.
 
 `dist/`, `.astro/` and `node_modules/` are ignored generated directories. Do not commit build output, credentials, raw research data or browser diagnostics. A source or documentation PR does not itself verify the live deployment.
+
+If a rerun fails because more than one `github-pages` artifact exists in the workflow run, start a new workflow run for the same reviewed commit. Confirm both validation jobs pass and the dependent deployment succeeds. The Astro action uploads a fixed artifact name and does not expose a naming input; rerunning jobs can leave multiple artifacts in the same run.
+
+The fallback motion test requires zero heading animations with reduced motion or JavaScript disabled. On failure it records the browser version, media preference, animation targets and timing. One earlier CI failure reported six animations and passed on a same-source retry; its cause remains unresolved. Preserve the first failure diagnostics before starting another run.
 
 ## Configuration files
 

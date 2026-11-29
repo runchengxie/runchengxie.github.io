@@ -8,7 +8,7 @@ Start with the homepage for a quick overview, the projects page for research too
 
 ## Run it on your computer
 
-Install Node.js 22.18.0 or newer and pnpm 11.17.0. Then run these commands in the repository folder:
+Install Node.js 22.23.4 or newer and pnpm 11.17.0. Then run these commands in the repository folder:
 
 ```sh
 pnpm install --frozen-lockfile
