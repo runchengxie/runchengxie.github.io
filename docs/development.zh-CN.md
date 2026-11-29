@@ -76,3 +76,7 @@ categories: [投资, 案例研究]
 首页通过 `researchEntrance` 明确选择研究作品，已加入小微盘研究。Quant Platform 继续作为精选基础工具展示。封面增强暖色波浪轮廓并加长短线，粒子数量、30 FPS 和 DPR 上限保持原设定，没有新增 WebGL 依赖。
 
 项目目录分别说明 Engine 的执行与核算、Platform 的研究与组合风险工具、Runtime 的任务运行，以及 Orchestrator 的流程协调。双语构建测试检查两种语言的仓库链接是否一致。
+
+## 动画回退检查的失败证据
+
+标题回退检查继续要求动画数量为零。失败时，测试会在浏览器关闭前保存原始诊断信息、截图和 Playwright trace。可用 `BROWSER_DIAGNOSTICS_DIR` 指定源码之外的输出目录，未设置时使用按进程区分的临时目录。两个 Node 验证任务都会在 CI 中保留七天失败证据。可用 `pnpm exec playwright show-trace /path/to/fallback.zip` 打开。重跑通过仍不足以确认先前失败的原因。

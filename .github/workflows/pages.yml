@@ -21,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -32,6 +34,13 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
+      - name: Retain fallback failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.job }}-browser-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site-browser-failure
+          retention-days: 7
 
   minimum-node:
     runs-on: ubuntu-latest
@@ -40,6 +49,7 @@ jobs:
     env:
       npm_config_engine_strict: 'true'
       ASTRO_TELEMETRY_DISABLED: '1'
+      BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -57,6 +67,13 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
+      - name: Retain fallback failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.job }}-browser-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site-browser-failure
+          retention-days: 7
       - name: Audit locked dependencies
         run: pnpm audit --audit-level=high
 

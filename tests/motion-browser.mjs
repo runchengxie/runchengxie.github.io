@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {withFallbackDiagnostics} from './fallback-diagnostics.mjs';
 export async function verifyMotion({browser,origin}) {
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  await context.addInitScript(()=>{
@@ -56,7 +57,9 @@ export async function verifyMotion({browser,origin}) {
   {reducedMotion:'no-preference',javaScriptEnabled:false},
  ]){
   const fallback=await browser.newContext(options);
-  const plain=await fallback.newPage();await plain.goto(`${origin}/en/`);
+  const plain=await fallback.newPage();
+  await withFallbackDiagnostics(fallback,plain,options,async()=>{
+  await plain.goto(`${origin}/en/`);
   assert.equal(await plain.locator('[data-home-cover]').isVisible(),false);
   assert.equal(await plain.locator('h1').isVisible(),true);
   const motion=await plain.locator('h1').evaluate(heading=>({
@@ -77,6 +80,7 @@ export async function verifyMotion({browser,origin}) {
    })),
   }));
   assert.equal(motion.animations.length,0,`fallback heading must have no animations: ${JSON.stringify({options,browser:browser.version(),...motion})}`);
+  });
   await fallback.close();
  }
  const blocked=await browser.newContext();
