@@ -39,7 +39,13 @@ export async function verifyMotion({browser,origin}) {
  const count=await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='section-reveal' && event.latest).length);
  await page.evaluate(()=>scrollTo(0,0));await last.scrollIntoViewIfNeeded();await page.waitForTimeout(150);
  assert.equal(await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='section-reveal' && event.latest).length),count,'scroll reveal plays once');
- await page.reload();await page.waitForTimeout(250);
+ // Delay entry animations to exercise reloads whose first rendered frames arrive late.
+ await page.route('**/*.css',async route=>{
+  const response=await route.fetch();
+  await route.fulfill({response,body:`${await response.text()}\nhtml[data-home-motion="play"] .intro-title-line,html[data-home-motion="play"] .intro-frame path{animation-delay:500ms !important}`});
+ });
+ await page.reload();
+ await page.waitForFunction(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length>=2,undefined,{timeout:3000});
  assert.equal(await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length),2,'reload plays the homepage intro');
  await page.goto(`${origin}/zh/about/`);await page.goBack();await page.waitForTimeout(450);
  assert.equal(await page.locator('[data-home-cover]').isVisible(),false);

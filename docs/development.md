@@ -65,7 +65,7 @@ Article body.
 
 If a rerun fails because more than one `github-pages` artifact exists in the workflow run, start a new workflow run for the same reviewed commit. Confirm both validation jobs pass and the dependent deployment succeeds. The Astro action uploads a fixed artifact name and does not expose a naming input; rerunning jobs can leave multiple artifacts in the same run.
 
-The fallback motion test requires zero heading animations with reduced motion or JavaScript disabled. On failure it records the browser version, media preference, animation targets and timing. One earlier CI failure reported six animations and passed on a same-source retry; its cause remains unresolved. Preserve the first failure diagnostics before starting another run.
+The fallback motion test requires zero heading animations with reduced motion or JavaScript disabled. On failure it records the browser version, media preference, animation targets and timing. One earlier CI failure reported six animations and passed on a same-source retry; its cause remains unresolved. Preserve the first failure diagnostics before starting another run. The reload check waits for heading animation events and exercises delayed starts, while retaining the exact two-event assertion.
 
 ## Configuration files
 
