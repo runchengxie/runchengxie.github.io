@@ -39,17 +39,44 @@ export async function verifyMotion({browser,origin}) {
  const count=await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='section-reveal' && event.latest).length);
  await page.evaluate(()=>scrollTo(0,0));await last.scrollIntoViewIfNeeded();await page.waitForTimeout(150);
  assert.equal(await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='section-reveal' && event.latest).length),count,'scroll reveal plays once');
- await page.reload();await page.waitForTimeout(250);
+ // Delay entry animations to exercise reloads whose first rendered frames arrive late.
+ await page.route('**/*.css',async route=>{
+  const response=await route.fetch();
+  await route.fulfill({response,body:`${await response.text()}\nhtml[data-home-motion="play"] .intro-title-line,html[data-home-motion="play"] .intro-frame path{animation-delay:500ms !important}`});
+ });
+ await page.reload();
+ await page.waitForFunction(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length>=2,undefined,{timeout:3000});
  assert.equal(await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length),2,'reload plays the homepage intro');
  await page.goto(`${origin}/zh/about/`);await page.goBack();await page.waitForTimeout(450);
  assert.equal(await page.locator('[data-home-cover]').isVisible(),false);
  await context.close();
- for(const reduced of [true,false]){
-  const fallback=await browser.newContext({reducedMotion:reduced?'reduce':'no-preference',javaScriptEnabled:reduced});
+ for(const options of [
+  {reducedMotion:'reduce',javaScriptEnabled:true},
+  {reducedMotion:'reduce',javaScriptEnabled:false},
+  {reducedMotion:'no-preference',javaScriptEnabled:false},
+ ]){
+  const fallback=await browser.newContext(options);
   const plain=await fallback.newPage();await plain.goto(`${origin}/en/`);
   assert.equal(await plain.locator('[data-home-cover]').isVisible(),false);
   assert.equal(await plain.locator('h1').isVisible(),true);
-  assert.equal(await plain.evaluate(()=>document.querySelector('h1').getAnimations().length),0);
+  const motion=await plain.locator('h1').evaluate(heading=>({
+   reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
+   homeMotion:document.documentElement.getAttribute('data-home-motion'),
+   readyState:document.readyState,
+   visibility:document.visibilityState,
+   headingAnimation:getComputedStyle(heading).animation,
+   animations:heading.getAnimations().map(animation=>({
+    type:animation.constructor.name,
+    name:animation.animationName,
+    property:animation.transitionProperty,
+    state:animation.playState,
+    currentTime:animation.currentTime,
+    target:animation.effect?.target?.outerHTML?.slice(0,500),
+    pseudoElement:animation.effect?.pseudoElement,
+    timing:animation.effect?.getComputedTiming(),
+   })),
+  }));
+  assert.equal(motion.animations.length,0,`fallback heading must have no animations: ${JSON.stringify({options,browser:browser.version(),...motion})}`);
   await fallback.close();
  }
  const blocked=await browser.newContext();
