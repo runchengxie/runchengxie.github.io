@@ -21,8 +21,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -31,6 +29,8 @@ jobs:
         uses: withastro/action@v6
 
       - name: Check localized navigation in Chromium
+        env:
+          BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
@@ -49,7 +49,6 @@ jobs:
     env:
       npm_config_engine_strict: 'true'
       ASTRO_TELEMETRY_DISABLED: '1'
-      BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -64,6 +63,8 @@ jobs:
       - name: Check, build and validate the site on minimum Node
         run: script/check
       - name: Check localized navigation in Chromium
+        env:
+          BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
