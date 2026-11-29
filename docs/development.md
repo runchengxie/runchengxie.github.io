@@ -76,3 +76,7 @@ The browser runner is `tests/i18n-browser.mjs`; this project does not use a Play
 The published-work area uses explicit `researchEntrance` flags, including A Study in Small Caps. Quant Platform remains a featured supporting tool. The cover uses stronger warm contours and longer strokes with the same particle count, 30 FPS and DPR limits. It adds no WebGL dependency.
 
 The project catalog distinguishes Engine execution/accounting, Platform research/portfolio/risk tools, Runtime jobs and Orchestrator workflow coordination. The bilingual build test checks identical repository links across locales.
+
+## Fallback motion failure evidence
+
+The fallback heading checks retain the strict zero-animation assertion. On failure they save the original diagnostic message, a screenshot and a Playwright trace before the browser closes. Set `BROWSER_DIAGNOSTICS_DIR` to an output directory outside source. Without it, diagnostics use a process-specific temporary directory. CI retains these failure artifacts for seven days on both supported Node jobs. Open a trace with `pnpm exec playwright show-trace /path/to/fallback.zip`. A passing rerun does not identify the cause of an earlier failure.

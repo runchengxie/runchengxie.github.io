@@ -29,9 +29,18 @@ jobs:
         uses: withastro/action@v6
 
       - name: Check localized navigation in Chromium
+        env:
+          BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
+      - name: Retain fallback failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.job }}-browser-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site-browser-failure
+          retention-days: 7
 
   minimum-node:
     runs-on: ubuntu-latest
@@ -54,9 +63,18 @@ jobs:
       - name: Check, build and validate the site on minimum Node
         run: script/check
       - name: Check localized navigation in Chromium
+        env:
+          BROWSER_DIAGNOSTICS_DIR: ${{ runner.temp }}/site-browser-failure
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:browser
+      - name: Retain fallback failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.job }}-browser-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site-browser-failure
+          retention-days: 7
       - name: Audit locked dependencies
         run: pnpm audit --audit-level=high
 
