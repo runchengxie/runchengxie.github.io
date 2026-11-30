@@ -8,7 +8,12 @@ const html = (route) => {
   return readFileSync(file, 'utf8');
 };
 const sourceFiles = readdirSync('src/content/blog').filter(f => f.endsWith('.md'));
-const frontmatter = (source) => parse(source.match(/^---\s*\n([\s\S]*?)\n---/)[1]);
+const frontmatter = (source) => parse(source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/)[1]);
+
+test('article frontmatter preserves metadata with LF and CRLF line endings', () => {
+  const source = '---\ntitle: Example\ndate: 2026-11-30\ncategories: [投资, 量化研究]\n---\nBody\n';
+  assert.deepEqual(frontmatter(source.replaceAll('\n', '\r\n')), frontmatter(source));
+});
 test('both locales publish complete main pages with matching alternate links', () => {
   for (const locale of ['en','zh']) for(const route of ['', 'projects','about','blog','notes/investment-perspective']) {
     const page = html(`${locale}${route ? `/${route}` : ''}`);
