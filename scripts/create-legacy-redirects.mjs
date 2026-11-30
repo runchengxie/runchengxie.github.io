@@ -12,7 +12,7 @@ import { parse } from "yaml";
 const projectRoot = process.cwd();
 const contentDirectory = path.join(projectRoot, "src", "content", "blog");
 const outputDirectory = path.join(projectRoot, "dist");
-const frontmatterPattern = /^---\s*\n([\s\S]*?)\n---\s*\n/;
+const frontmatterPattern = /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n/;
 const filenamePattern = /^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/;
 
 function escapeHtml(value) {

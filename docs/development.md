@@ -14,6 +14,8 @@ script/check
 
 `pnpm dev` starts Astro on port 4321 by default. `script/check` calls `pnpm run build`, which runs Astro/TypeScript diagnostics, the static build, legacy redirect generation, built-site checks and `tests/*.test.mjs`. `pnpm test` runs the same build sequence. `pnpm check` runs only Astro/TypeScript diagnostics.
 
+Package scripts use POSIX environment-variable assignment syntax. On Windows, run them in Git Bash. Article frontmatter and legacy redirect generation accept both LF and CRLF line endings without changing metadata or URLs.
+
 Browser checks require a completed build and Chromium:
 
 ```sh
@@ -31,7 +33,7 @@ The homepage uses `home-editorial.css` for its quieter layout: a single hero act
 
 ### Homepage wave
 
-The homepage uses a decorative Canvas 2D wave without market data, textures or extra runtime dependencies. `WaveBackground.astro`, `home-wave.ts` and `home-wave.css` own the renderer and control. Its grey-brown/light and muted-copper/dark colors come from the shared `--wave-ink` theme token, with a sparse mesh and subdued pulses. It stores explicit pause in `home-wave-paused`. Updates are capped at 30 FPS and DPR at 1.5; narrow containers use a smaller mesh. Hidden, offscreen, paused and reduced-motion pages do not schedule frames. Reduced motion keeps a static wave and hides the control. Missing Canvas or JavaScript leaves content usable; missing IntersectionObserver keeps the wave static. `home-wave-browser.mjs` checks pixels and lifecycle behavior as part of `test:browser`. These checks do not measure device power consumption.
+The homepage uses the locally vendored Enrichr WebGL particle wave, adapted by `src/lib/home-wave.ts` and rendered through `WaveBackground.astro`. It contains no market data or external runtime dependency. The adapter supplies warm light/dark palettes and localized labels, and stores explicit pause in `home-wave-paused`. The renderer caps DPR at 1.8 and uses `requestAnimationFrame` without a separate FPS cap. Hidden, paused and reduced-motion pages do not schedule animation frames; IntersectionObserver also suspends offscreen animation when available. Reduced motion draws a still image and hides the pause control. Missing WebGL or JavaScript leaves the introduction and entry link usable. `home-wave-browser.mjs` checks rendering and lifecycle behavior as part of `test:browser`. See [the shared cover and source notices](copper-cover.md). These checks do not measure device power consumption.
 
 - `/en/` and `/zh/`: introduction, public outputs, selected projects and recent writing
 - `/{locale}/projects/`: market-style and PB/ROE research panels followed by project links
@@ -73,7 +75,7 @@ The fallback motion test requires zero heading animations with reduced motion or
 
 The browser runner is `tests/i18n-browser.mjs`; this project does not use a Playwright configuration file. `package.json` and `pnpm-lock.yaml` remain at the project root so package tools and CI can discover them.
 
-The published-work area uses explicit `researchEntrance` flags, including A Study in Small Caps. Quant Platform remains a featured supporting tool. The cover uses stronger warm contours and longer strokes with the same particle count, 30 FPS and DPR limits. It adds no WebGL dependency.
+The published-work area uses explicit `researchEntrance` flags, including A Study in Small Caps. Quant Platform remains a featured supporting tool. The cover's warm contours and decorative candle strokes use the vendored WebGL renderer described above.
 
 The project catalog distinguishes Engine execution/accounting, Platform research/portfolio/risk tools, Runtime jobs and Orchestrator workflow coordination. The bilingual build test checks identical repository links across locales.
 
