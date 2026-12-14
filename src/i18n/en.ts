@@ -17,7 +17,7 @@ export default {
   "buffett.equal": "Equal",
   "buffett.all": "Top 15",
   "buffett.exclude": "Excluding Apple",
-  "buffett.result": "The weighted portfolio led by $41.54. After redistributing Apple’s share among the remaining holdings, it trailed by $10.63. SPY finished at $196.94. These six years tell us little about how weighting would work with a different set of companies.",
+  "buffett.result": "The weighted portfolio led by $41.54. After redistributing Apple’s share among the remaining holdings, it trailed by $10.64 using unrounded values. SPY finished at $196.94. These six years tell us little about how weighting would work with a different set of companies.",
   "buffett.exit": "After Berkshire sold",
   "buffett.sample": "Six of eight fully sold positions lagged SPY over the next five years in the exit study. Four were airlines. A single industry shock could affect half the sample, and filings alone cannot identify who made each decision.",
   "buffett.letter": "1998 letter",
