@@ -15,7 +15,7 @@ test('article frontmatter preserves metadata with LF and CRLF line endings', () 
   assert.deepEqual(frontmatter(source.replaceAll('\n', '\r\n')), frontmatter(source));
 });
 test('both locales publish complete main pages with matching alternate links', () => {
-  for (const locale of ['en','zh']) for(const route of ['', 'projects','about','blog','notes/investment-perspective']) {
+  for (const locale of ['en','zh']) for(const route of ['', 'projects','about','blog','buffett','notes/investment-perspective']) {
     const page = html(`${locale}${route ? `/${route}` : ''}`);
     assert.match(page, new RegExp(`<html[^>]+lang="${locale === 'zh' ? 'zh-CN' : 'en'}"`));
     for(const target of ['en','zh']) assert.ok(page.includes(`https://runchengxie.github.io/${target}/${route ? `${route}/` : ''}`));
@@ -62,5 +62,17 @@ test('project locales retain identical repository identities and execution owner
   assert.deepEqual(repositoryLinks('zh'), english);
   for (const owner of ['quant-backtest-engine', 'quant-backtest-runtime', 'quant-task-orchestrator']) {
     assert.ok(english.includes(`https://github.com/runchengxie/${owner}`), owner);
+  }
+});
+
+test('both entrances open the localized Buffett tables and sources', () => {
+  for (const locale of ['en','zh']) {
+    for (const route of [locale, locale + '/projects']) {
+      assert.ok(html(route).includes('href="/' + locale + '/buffett/"'));
+    }
+    const page = html(locale + '/buffett');
+    for (const value of ['56.36','601.59','205.39','147.47','buffett-research/blob/main/docs/weights','1998htm.html']) {
+      assert.ok(page.includes(value), value);
+    }
   }
 });

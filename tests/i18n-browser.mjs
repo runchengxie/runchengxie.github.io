@@ -45,7 +45,7 @@ try {
     await page.setViewportSize({width,height:1000});
     for (const locale of ['en','zh']) for (const theme of ['light','dark']) {
       await page.evaluate(value => localStorage.setItem('theme',value),theme);
-      for(const route of ['', 'projects/','about/','blog/','notes/investment-perspective/','404/','blog/buffett-airline-investments/']) {
+      for(const route of ['', 'projects/','about/','blog/','buffett/','notes/investment-perspective/','404/','blog/buffett-airline-investments/']) {
         const response = await page.goto(`${origin}/${locale}/${route}`);
         assert.equal(response.status(),200);
         if(route==='projects/') {

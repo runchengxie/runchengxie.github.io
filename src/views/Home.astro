@@ -37,7 +37,7 @@ const featuredProjects = projects.filter((project) => project.featured);
     <p class="home-focus"><span>{t(locale, "home.focus")}</span>{t(locale, "home.focusSummary")}</p>
     <div class="section-heading"><h2 id="research-heading">{t(locale, "home.public")}</h2><a href={localizedPath(locale, "/projects/")}>{t(locale, "home.allProjects")} →</a></div>
     <div class="research-entrances">
-      {researchEntrances.map((project) => <a href={project.website} class="research-entrance">
+      {researchEntrances.map((project) => <a href={project.website?.startsWith("/") ? localizedPath(locale, project.website) : project.website} class="research-entrance">
         <h3>{projectText(project, locale).title} <span aria-hidden="true">↗</span></h3>
         <p>{projectText(project, locale).description}</p>
       </a>)}

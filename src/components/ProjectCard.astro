@@ -1,5 +1,5 @@
 ---
-import { t, type Locale } from "../i18n";
+import { t, localizedPath, type Locale } from "../i18n";
 import { projectText, repositoryURL, type Project } from "../data/projects";
 interface Props { project: Project; locale: Locale; compact?: boolean; }
 const { project, locale, compact = false } = Astro.props;
@@ -11,7 +11,7 @@ const text = projectText(project, locale);
   {!compact && <p class="project-card__name">{project.name}</p>}
   <p class="project-card__description">{text.description}</p>
   <div class="project-card__links">
-    {project.website && <a href={project.website}>{t(locale, "project.website")} <span aria-hidden="true">↗</span><span class="sr-only"> {locale === "zh" ? `（${text.title}）` : `(${text.title})`}</span></a>}
+    {project.website && <a href={project.website?.startsWith("/") ? localizedPath(locale, project.website) : project.website}>{t(locale, "project.website")} <span aria-hidden="true">↗</span><span class="sr-only"> {locale === "zh" ? `（${text.title}）` : `(${text.title})`}</span></a>}
     <a href={repositoryURL(project.name)}>{t(locale, "project.code")} <span aria-hidden="true">↗</span><span class="sr-only"> {locale === "zh" ? `（${project.name}）` : `(${project.name})`}</span></a>
   </div>
 </article>

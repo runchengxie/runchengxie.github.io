@@ -12,6 +12,7 @@ export interface Project {
   researchEntrance?: boolean;
 }
 export const projects: Project[] = [
+  {name: "buffett-research", titleKey: "buffett.title", descriptionKey: "buffett.description", group: "reports", researchEntrance: true, website: "/buffett/"},
   {name: "a-study-in-small-caps", titleKey: "project.a-study-in-small-caps.title", descriptionKey: "project.a-study-in-small-caps.description", group: "reports", featured: true, researchEntrance: true, website: "https://runchengxie.github.io/a-study-in-small-caps/"},
   {"name": "quant-market-research", "titleKey": "project.quant-market-research.title", "descriptionKey": "project.quant-market-research.description", "group": "reports", "featured": true, researchEntrance: true, "website": "https://runchengxie.github.io/quant-market-research/"},
   {"name": "quant-factor-observatory", "titleKey": "project.quant-factor-observatory.title", "descriptionKey": "project.quant-factor-observatory.description", "group": "models", "featured": true, researchEntrance: true, "website": "https://runchengxie.github.io/quant-factor-observatory/"},

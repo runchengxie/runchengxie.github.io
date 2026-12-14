@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t, languageTag, type Locale, type MessageKey } from "../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const msg = (key: MessageKey) => t(locale, key);
+const repo = "https://github.com/runchengxie/buffett-research";
+const study = (name: string) => repo + "/blob/main/docs/" + name + (locale === "zh" ? ".zh-CN.md" : ".md");
+const number = new Intl.NumberFormat(languageTag(locale), {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const tables = [
+  {caption: msg("buffett.net"), headings: ["2003","2008","2025"], rows: [
+    [msg("buffett.coke"),56.36,57.16,248.05],
+    [msg("buffett.mac"),45.62,106.87,601.59],
+    [msg("buffett.index"),64.42,55.63,373.93]]},
+  {caption: msg("buffett.gross"), headings: [msg("buffett.weighted"),msg("buffett.equal")], rows: [
+    [msg("buffett.all"),205.39,163.85],
+    [msg("buffett.exclude"),136.84,147.47]]}
+] as const;
+const sections = [
+  {title: msg("buffett.switch"), intro: msg("buffett.basis"), body: msg("buffett.limits"), links: [
+    [msg("buffett.letter"),"https://www.berkshirehathaway.com/letters/1998htm.html"],
+    [msg("buffett.meeting"),"https://buffett.cnbc.com/video/1998/05/04/afternoon-session---1998-berkshire-hathaway-annual-meeting.html"],
+    [msg("buffett.calc"),study("decades")]]},
+  {title: msg("buffett.apple"), intro: msg("buffett.delay"), body: msg("buffett.result"), links: [
+    [msg("buffett.letters"),"https://www.berkshirehathaway.com/letters/letters.html"],
+    [msg("buffett.weights"),study("weights")]]},
+  {title: msg("buffett.exit"), intro: msg("buffett.sample"), body: "", links: [[msg("buffett.exits"),study("exits")]]}
+];
+---
+<BaseLayout locale={locale} title={msg("buffett.title")} description={msg("buffett.description")}>
+  <article>
+    <header class="page-heading">
+      <p class="eyebrow">Berkshire Hathaway · 1998–2025</p>
+      <h1>{msg("buffett.title")}</h1>
+      <p class="lead">{msg("buffett.lead")}</p>
+    </header>
+    {sections.map(({title,intro,body,links},i) => {
+      const table = tables[i];
+      return <section>
+        <h2><span aria-hidden="true">0{i+1}</span>{title}</h2>
+        <p>{intro}</p>
+        {table && <table>
+          <caption>{table.caption}</caption>
+          <thead><tr><th scope="col">{msg("buffett.choice")}</th>{table.headings.map(h => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{table.rows.map(([label,...values]) => <tr>
+            <th scope="row">{label}</th>
+            {values.map(v => <td>{number.format(v)}</td>)}
+          </tr>)}</tbody>
+        </table>}
+        {body && <p>{body}</p>}
+        <div>{links.map(([name,url]) => <a href={url}>{name} ↗</a>)}</div>
+      </section>
+    })}
+    <a href={repo}>{msg("buffett.repo")} →</a>
+  </article>
+</BaseLayout>
+<style>
+  article {max-width:var(--reading-width);margin:auto;padding-bottom:4rem;line-height:1.85}
+  .lead {font:1.3rem/1.75 var(--serif)}
+  section {padding:2rem 0;border-top:1px solid var(--border)}
+  h2 {font:600 clamp(1.35rem,4vw,1.8rem)/1.45 var(--serif)}
+  span {font:1rem var(--sans);color:var(--accent);margin-right:1rem}
+  table {margin:1.75rem 0;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.8rem,3.2vw,1rem)}
+  caption {text-align:left;padding-bottom:.6rem;color:var(--muted)}
+  th,td {padding:.6rem .3rem;text-align:right;border-bottom:1px solid var(--border)}
+  th:first-child {text-align:left}
+  thead,tbody tr:hover {background:var(--surface)}
+  div {display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;font-size:.9rem}
+  a {color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+</style>
