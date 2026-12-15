@@ -77,10 +77,14 @@ test('both entrances open the localized Buffett tables and sources', () => {
   }
 });
 
-test('illustrated reading entrances include the localized exit replay', ()=>{
+test('ordered research links include the localized exit replay', ()=>{
   for(const locale of ['en','zh']){
     const page=html(locale);
-    assert.equal((page.match(/class="plate-frame"/g)||[]).length,6);
+    assert.deepEqual([...page.matchAll(/data-study-name="([^"]+)"/g)].map(m=>m[1]), [
+      'a-study-in-small-caps','quant-market-research','quant-factor-observatory',
+      'quant-intel-pages','quant-backtest-engine','buffett-research'
+    ]);
+    assert.doesNotMatch(page,/plate-frame/);
     assert.ok(page.includes('quant-backtest-engine/lab/'+(locale==='zh'?'zh-CN/':'')+'paths/#exit-lab'));
     assert.ok(page.includes("a-study-in-small-caps/investigations/"+(locale==="zh"?"?lang=zh-CN":"")+"#book-feature"));
     assert.ok(page.includes(locale==='zh'?'卖单放大十倍':'How hard is it'));

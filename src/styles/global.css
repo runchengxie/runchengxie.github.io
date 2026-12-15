@@ -628,7 +628,7 @@ main {
 .button-link:hover { background: var(--accent); border-color: var(--accent); color: var(--background); }
 .portfolio-section { padding-bottom: clamp(4.5rem, 9vw, 7rem); }
 .section-description { max-width: 45rem; margin: 0 0 2.25rem; color: var(--muted); font-size: 0.95rem; }
-.project-grid, .research-entrances { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 .project-card { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid var(--border); border-radius: 0.4rem; min-width: 0; }
 .project-card__group { margin: 0 0 1rem; color: var(--accent); font-size: 0.75rem; }
 .project-card h3 { margin: 0; font-size: 1.15rem; font-weight: 600; }
@@ -636,11 +636,6 @@ main {
 .project-card__description { margin: 1rem 0 1.5rem; color: var(--muted); font-size: 0.9rem; }
 .project-card__links { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; margin-top: auto; font-size: 0.82rem; }
 .project-card__links a { text-decoration: none; }
-.research-entrance { padding: 1.75rem; border: 1px solid var(--border); border-radius: 0.4rem; background: linear-gradient(135deg, var(--surface), var(--background)); text-decoration: none; }
-.research-entrance__number { color: var(--accent); font-size: 0.75rem; }
-.research-entrance h3 { display: flex; justify-content: space-between; gap: 1rem; margin: 1rem 0 0.65rem; font-size: 1.15rem; }
-.research-entrance p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-.research-entrance:hover h3 { color: var(--accent); }
 .project-navigation { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2rem; }
 .project-navigation a { padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 2rem; font-size: 0.85rem; text-decoration: none; }
 .project-map { padding: clamp(1.3rem, 4vw, 2rem); margin-bottom: 3.5rem; background: var(--surface); border-radius: 0.3rem; }
@@ -665,13 +660,13 @@ main {
 @media (max-width: 40rem) {
   .shell { width: min(calc(100% - 2.5rem), var(--content-width)); }
   .site-header__inner { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.9rem; }
-  .project-grid, .research-entrances, .project-map ol { grid-template-columns: 1fr; }
+  .project-grid, .project-map ol { grid-template-columns: 1fr; }
   .project-map ol { gap: 1.2rem; }
   .personal-intro { padding-block: 3.5rem 4.5rem; gap: 3rem; }
   .personal-intro h1 { font-size: clamp(2.15rem, 8.8vw, 3rem); line-height: 1.26; }
   .personal-intro__description { margin: 1.5rem 0 2rem; font-size: 1rem; }
   .portfolio-section { padding-bottom: 4.5rem; }
-  .project-card, .research-entrance { padding: 1.5rem; }
+  .project-card { padding: 1.5rem; }
   .about-content section + section { margin-top: 3.5rem; }
 }
 
@@ -757,9 +752,7 @@ main {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-card { transition: transform 180ms ease, border-color 180ms ease; }
   .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .research-entrance h3 > span,
   .intro-links a > span { display: inline-block; transition: transform 180ms ease; }
-  .research-entrance:hover h3 > span { transform: translate(2px, -2px); }
   .intro-links a:hover > span { transform: translateX(3px); }
   .post-list__item h2 a { transition: color 160ms ease; }
   .post-list__item h2 a:hover { color: var(--accent); }
