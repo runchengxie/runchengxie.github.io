@@ -9,17 +9,17 @@ export interface Project {
   group: ProjectGroup;
   website?: string;
   featured?: boolean;
-  researchEntrance?: boolean;
+  researchEntrance?: MessageKey;
 }
 export const projects: Project[] = [
-  {name: "buffett-research", titleKey: "buffett.title", descriptionKey: "buffett.description", group: "reports", researchEntrance: true, website: "/buffett/"},
-  {name: "a-study-in-small-caps", titleKey: "project.a-study-in-small-caps.title", descriptionKey: "project.a-study-in-small-caps.description", group: "reports", featured: true, researchEntrance: true, website: "https://runchengxie.github.io/a-study-in-small-caps/"},
-  {"name": "quant-market-research", "titleKey": "project.quant-market-research.title", "descriptionKey": "project.quant-market-research.description", "group": "reports", "featured": true, researchEntrance: true, "website": "https://runchengxie.github.io/quant-market-research/"},
-  {"name": "quant-factor-observatory", "titleKey": "project.quant-factor-observatory.title", "descriptionKey": "project.quant-factor-observatory.description", "group": "models", "featured": true, researchEntrance: true, "website": "https://runchengxie.github.io/quant-factor-observatory/"},
-  {"name": "quant-intel-pages", "titleKey": "project.quant-intel-pages.title", "descriptionKey": "project.quant-intel-pages.description", "group": "reports", "featured": true, researchEntrance: true, "website": "https://runchengxie.github.io/quant-intel-pages/"},
+  {name: "buffett-research", titleKey: "buffett.title", descriptionKey: "buffett.description", group: "reports", researchEntrance: "home.ask.buffett-research", website: "/buffett/"},
+  {name: "a-study-in-small-caps", titleKey: "project.a-study-in-small-caps.title", descriptionKey: "project.a-study-in-small-caps.description", group: "reports", featured: true, researchEntrance: "home.ask.a-study-in-small-caps", website: "https://runchengxie.github.io/a-study-in-small-caps/"},
+  {"name": "quant-market-research", "titleKey": "project.quant-market-research.title", "descriptionKey": "project.quant-market-research.description", "group": "reports", "featured": true, researchEntrance: "home.ask.quant-market-research", "website": "https://runchengxie.github.io/quant-market-research/"},
+  {"name": "quant-factor-observatory", "titleKey": "project.quant-factor-observatory.title", "descriptionKey": "project.quant-factor-observatory.description", "group": "models", "featured": true, researchEntrance: "home.ask.quant-factor-observatory", "website": "https://runchengxie.github.io/quant-factor-observatory/"},
+  {"name": "quant-intel-pages", "titleKey": "project.quant-intel-pages.title", "descriptionKey": "project.quant-intel-pages.description", "group": "reports", "featured": true, researchEntrance: "home.ask.quant-intel-pages", "website": "https://runchengxie.github.io/quant-intel-pages/"},
   {"name": "quant-market-data-platform", "titleKey": "project.quant-market-data-platform.title", "descriptionKey": "project.quant-market-data-platform.description", "group": "data", "featured": true, "website": "https://runchengxie.github.io/quant-market-data-platform/"},
   {"name": "quant-platform", "titleKey": "project.quant-platform.title", "descriptionKey": "project.quant-platform.description", "group": "data", "featured": true, "website": "https://runchengxie.github.io/quant-platform/"},
-  {name: "quant-backtest-engine", titleKey: "project.quant-backtest-engine.title", descriptionKey: "project.quant-backtest-engine.description", group: "data"},
+  {name: "quant-backtest-engine", titleKey: "project.quant-backtest-engine.title", descriptionKey: "project.quant-backtest-engine.description", group: "data", researchEntrance: "home.ask.quant-backtest-engine", website: "https://runchengxie.github.io/quant-backtest-engine/"},
   {"name": "quant-backtest-runtime", "titleKey": "project.quant-backtest-runtime.title", "descriptionKey": "project.quant-backtest-runtime.description", "group": "data"},
   {name: "quant-task-orchestrator", titleKey: "project.quant-task-orchestrator.title", descriptionKey: "project.quant-task-orchestrator.description", group: "data"},
   {"name": "money-trees", "titleKey": "project.money-trees.title", "descriptionKey": "project.money-trees.description", "group": "models"},

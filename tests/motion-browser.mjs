@@ -29,7 +29,7 @@ export async function verifyMotion({browser,origin}) {
  assert.equal(events.filter(event=>event.name==='cover-tile-out').length,0,'focus-card decoration is retired');
  for(const event of events.filter(event=>event.name==='cover-tile-out'))assert(Number(event.timing.duration)+Number(event.timing.delay)<=180);
  await page.goto(`${origin}/zh/`);
- await page.waitForTimeout(450);
+ await page.waitForFunction(()=>window.motionEvents.filter(event=>event.name==="home-heading-in").length>=2,undefined,{timeout:3000});
  const seen=await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length);
  assert.equal(seen,2,'language switch plays the homepage intro');
  const last=page.locator('#latest-heading').locator('..').locator('..');

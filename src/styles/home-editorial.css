@@ -55,3 +55,16 @@
 .home-editorial .home-wave{mask-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.25)35%,#000 68%)}
 @media(max-width:40rem){.home-editorial .personal-intro{min-height:calc(100svh - var(--home-header-height,7rem));padding-block:3rem 5rem}.home-editorial .personal-intro h1{font-size:clamp(2rem,8.5vw,3.4rem);line-height:1.22}.home-editorial .personal-intro__description{font-size:1rem}.home-editorial .home-focus{margin-top:2.5rem}.home-editorial .home-wave{opacity:.85;mask-image:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.3)50%,#000 85%)}.home-editorial .wave-toggle{right:1.25rem;bottom:1.25rem}}
 @media print{.home-editorial .personal-intro{min-height:0;padding-block:2rem}}
+
+/* Six illustrated reading entrances. The plates are decorative, never data. */
+.home-editorial .research-entrance { padding:0 0 1rem; border:0; min-width:0; }
+.plate-frame {
+  --plate-paper:color-mix(in srgb,var(--accent) 8%,var(--background));
+  position:relative; display:grid; place-items:center; margin-bottom:1rem;
+  background:var(--plate-paper); color:var(--accent); border-top:1px solid currentColor;
+}
+.plate-frame span {position:absolute;inset:.7rem auto auto .8rem;font: .8rem ui-monospace,monospace;}
+.plate-frame svg {width:62%;height:clamp(7rem,12vw,10rem);padding:.7rem 0}
+.research-entrance:is(:hover,:focus-visible) .plate-frame {--plate-paper:color-mix(in srgb,var(--accent) 16%,var(--background))}
+.home-editorial .research-entrance p {font-size:1rem;line-height:1.55}
+@media(min-width:60rem){.home-editorial .research-entrances{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem}}

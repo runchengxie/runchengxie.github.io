@@ -76,3 +76,13 @@ test('both entrances open the localized Buffett tables and sources', () => {
     }
   }
 });
+
+test('illustrated reading entrances include the localized exit replay', ()=>{
+  for(const locale of ['en','zh']){
+    const page=html(locale);
+    assert.equal((page.match(/class="plate-frame"/g)||[]).length,6);
+    assert.ok(page.includes('quant-backtest-engine/lab/'+(locale==='zh'?'zh-CN/':'')+'paths/#exit-lab'));
+    assert.ok(page.includes("a-study-in-small-caps/investigations/"+(locale==="zh"?"?lang=zh-CN":"")+"#book-feature"));
+    assert.ok(page.includes(locale==='zh'?'卖单放大十倍':'How hard is it'));
+  }
+});
