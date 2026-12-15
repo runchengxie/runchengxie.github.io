@@ -30,7 +30,19 @@ export const projects: Project[] = [
   {"name": "a-share-zoo-garden", "titleKey": "project.a-share-zoo-garden.title", "descriptionKey": "project.a-share-zoo-garden.description", "group": "trading"},
   {"name": "ai-stock-picker", "titleKey": "project.ai-stock-picker.title", "descriptionKey": "project.ai-stock-picker.description", "group": "trading"},
  ];
-export const researchEntrances = projects.filter((project) => project.researchEntrance);
+// The reading order is independent of the project catalogue.
+export const researchEntrances = [
+  "a-study-in-small-caps",
+  "quant-market-research",
+  "quant-factor-observatory",
+  "quant-intel-pages",
+  "quant-backtest-engine",
+  "buffett-research",
+].map(name => {
+  const project = projects.find(p => p.name === name);
+  if (!project?.website || !project.researchEntrance) throw new Error("Missing entrance: " + name);
+  return project;
+});
 export const repositoryURL = (name: string) => `https://github.com/runchengxie/${name}`;
 export const projectText = (project: Project, locale: Locale) => ({
   title: t(locale, project.titleKey), description: t(locale, project.descriptionKey), group: t(locale, `group.${project.group}`),

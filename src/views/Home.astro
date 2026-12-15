@@ -4,7 +4,6 @@ import homeCinema from "../styles/home-cinema.css?inline";
 import { t, localizedPath, type Locale } from "../i18n";
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
-import ResearchPlate from "../components/ResearchPlate.astro";
 import PostList from "../components/PostList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import WaveBackground from "../components/WaveBackground.astro";
@@ -45,16 +44,20 @@ const featuredProjects = projects.filter((project) => project.featured);
   <section class="portfolio-section" aria-labelledby="research-heading">
     <p class="home-focus"><span>{t(locale, "home.focus")}</span>{t(locale, "home.focusSummary")}</p>
     <div class="section-heading"><h2 id="research-heading">{t(locale, "home.public")}</h2><a href={localizedPath(locale, "/projects/")}>{t(locale, "home.allProjects")} →</a></div>
-    <div class="research-entrances">
-      {researchEntrances.map((project,index) => <a href={entrance(project)} class="research-entrance">
-        <div class="plate-frame">
-          <span aria-hidden="true">0{index+1}</span>
-          <ResearchPlate name={project.name}/>
-        </div>
-        <h3>{projectText(project, locale).title} <span aria-hidden="true">↗</span></h3>
-        <p>{t(locale,project.researchEntrance!)}</p>
-      </a>)}
-    </div>
+    <ol class="reading-index">
+      {researchEntrances.map((project,index) => <li data-study-name={project.name}>
+        <a href={entrance(project)}>
+          <span class="folio" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+          <h3>{projectText(project, locale).title}</h3>
+          <p>{t(locale,project.researchEntrance!)}</p>
+          {index===0 && <>
+            <p class="reading-note">{t(locale,"home.openingNote")}</p>
+            <span class="reading-source">{t(locale,"home.openingSource")}</span>
+          </>}
+          <span class="reading-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>)}
+    </ol>
   </section>
   <section class="portfolio-section" aria-labelledby="projects-heading">
     <div class="section-heading"><h2 id="projects-heading">{t(locale, "home.featured")}</h2><a href={localizedPath(locale, "/projects/")}>{t(locale, "home.projectMap")} →</a></div>

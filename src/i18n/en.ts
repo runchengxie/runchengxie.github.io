@@ -57,6 +57,8 @@ export default {
   "home.about": "About me",
   "home.pauseWave": "Pause background motion",
   "home.resumeWave": "Resume background motion",
+  "home.openingNote": "Daily volume adds up trades over hours. What matters when I sell is who is bidding at that moment. This study compares two order sizes, CNY 1 million and CNY 10 million, across ten days of order book snapshots.",
+  "home.openingSource": "Study 007 · Read the evidence and limits",
   "home.ask.buffett-research": "How much did Apple change the result?",
   "home.ask.a-study-in-small-caps": "How hard is it to sell a larger position?",
   "home.ask.quant-market-research": "How long did investors wait to recover?",

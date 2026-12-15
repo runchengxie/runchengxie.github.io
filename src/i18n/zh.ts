@@ -57,6 +57,8 @@ export default {
   "home.about": "关于我",
   "home.pauseWave": "暂停背景动画",
   "home.resumeWave": "继续背景动画",
+  "home.openingNote": "一天的成交额，是一笔笔交易加起来的。可我卖出股票时，能接单的是当时还挂着的买单。这篇调查用十个交易日的盘口快照，对比 100 万元和 1,000 万元两种卖单。",
+  "home.openingSource": "调查 007　查看盘口记录与局限",
   "home.ask.buffett-research": "苹果对组合收益的影响有多大？",
   "home.ask.a-study-in-small-caps": "卖单放大十倍，买盘还够吗？",
   "home.ask.quant-market-research": "买入后，要等多久才能回本？",
