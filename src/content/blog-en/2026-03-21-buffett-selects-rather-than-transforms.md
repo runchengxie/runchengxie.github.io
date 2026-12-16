@@ -39,13 +39,9 @@ The authors also construct a portfolio that imitates Berkshire, using similarity
 
 The portfolio does, however, predict better operating performance over the next 1 to 5 years, with significantly greater improvement in operating income before depreciation still evident after five years. In other words, these signals are better suited to helping investors select companies with higher long-term operating quality; they may not consistently generate excess returns.
 
-The paper also has several clear limitations.
+These results cover Berkshire’s disclosed public stock holdings through 2006. In a wholly owned business, Berkshire can decide directly how to use the earnings. Those decisions fall outside the sample.
 
-First, it studies publicly traded stock holdings, excluding Berkshire's many privately held controlling investments and acquisitions of entire companies. Buffett's influence may be much stronger in wholly owned acquisitions.
-
-Second, the sample ends in 2006, so the conclusions primarily reflect Buffett's style of investing in publicly traded equities during that period.
-
-Third, most governance variables the authors can quantify are observable institutional arrangements. They struggle to capture the soft information Buffett values most, such as whether management is honest, capital allocation is skillful, or corporate culture is healthy. These factors may be among the most valuable parts of his investment ability.
+Public records tell the researchers which governance arrangements a firm has adopted. Assessing management’s candor or how well it spent years of retained earnings takes a closer look at the individual company.
 
 <details>
 <summary>Sources, dates and limits</summary>

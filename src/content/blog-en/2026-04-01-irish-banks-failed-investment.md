@@ -9,13 +9,9 @@ Berkshire spent $244 million on two Irish bank stocks in 2008. By year-end the s
 
 ## 1. What He Saw at the Time
 
-Buffett did not name the two banks directly in official documents, but they are generally thought to have been Bank of Ireland and Allied Irish Banks.
+Buffett’s 2008 letter mentions two Irish banks without naming them. Bank of Ireland and Allied Irish Banks are possible candidates. The letter alone cannot establish their identities.
 
-What Buffett saw at the time was two bank stocks with very low valuations. In the 2008 annual report, he said they “appeared cheap to me.”
-
-The purchase reflected his low-valuation judgment. Subsequent losses show that this judgment did not sufficiently allow for further deterioration in asset quality.
-
-Behind the two banks' low valuations, however, Ireland's entire credit expansion cycle had entered a dangerous stage.
+Buffett gave a brief reason for buying. The shares looked cheap to him. To judge how much loan deterioration the price allowed for, we would need to know who borrowed from each bank. The evidence below covers the wider Irish credit market.
 
 Ireland experienced a powerful property and credit expansion from the late 1990s through 2006. Allied Irish Banks also acknowledged in its historical material that deep involvement in Irish property was an important part of its market positioning before the crisis. As house prices rose, mortgage and property development lending expanded rapidly.
 
@@ -33,13 +29,9 @@ In December 2008, the Irish government initially proposed injecting €2 billion
 
 ## 3. Why the Investment Lost So Much
 
-In his 2008 shareholder letter, Buffett acknowledged that this investment was among his `unforced errors`: mistakes entirely of his own making, without external pressure.
+Buffett compared his mistakes to unforced errors in tennis. Both bank stocks had fallen further by the time he wrote.
 
-Berkshire spent $244 million buying shares in these two Irish banks in 2008, but their market value was just $27 million at year-end. He also said both stocks were still falling as he wrote the letter.
-
-What makes this mistake worth remembering is that he treated a sufficiently cheap price as a cushion against continuing deterioration in asset quality.
-
-But in banking, if the underlying assets keep deteriorating, a stock that looks cheap on paper may not truly be cheap, and a low price does not necessarily mean the risks have been fully worked through.
+The year-end shortfall of $217 million divided by the $244 million cost comes to about 88.9%. The letter gives no final sale price.
 
 <details>
 <summary>Sources, dates and limits</summary>

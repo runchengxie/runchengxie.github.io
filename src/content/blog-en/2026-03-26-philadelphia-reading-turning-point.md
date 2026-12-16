@@ -25,18 +25,13 @@ Gardner's research connects the valuation discount with changes in governance. I
 
 ## 3. What Happened Next?
 
-Changes in control subsequently affected the company's business direction.
-
 Graham's camp began taking control: from 1954 to 1955, shareholders including Thomas Hyland and Graham-Newman gradually came together, gained increasing influence, and ultimately secured a board majority. They pushed through a company name change and amendments to the charter allowing it to enter businesses beyond coal.
 
-This change can be compared with Berkshire's later transformation from textiles into a holding company. Similarities alone do not establish the specific process of influence.
+What could P&R buy with the money accumulated in coal? Buffett described two purchases in his 2001 shareholder letter.
 
-Micky Newman, the son of Ben Graham's partner, took primary responsibility for capital allocation. After taking charge, he did four things:
+P&R paid $15 million for Union Underwear. Of the $5 million in cash on Union’s own balance sheet, $2.5 million went toward the purchase. Non-interest-bearing notes covered $9 million of the remaining $12.5 million. Half of Union’s earnings above $1 million went toward paying the notes.
 
-1. Used tax loss carryforwards: P&R's original coal mining operations had left substantial tax losses, which could shelter some of the future earnings of newly acquired businesses from tax.
-2. Sold or cleared out inefficient legacy assets: continued selling inventory, closing loss-making operations, and cutting costs, treating the old business as a source of cash.
-3. Bought highly profitable new businesses at low prices: examples included Union Underwear and Acme Boots. Both were acquired at low valuations, with clever deal structures. Much of the consideration took the form of interest-free notes linked to future profits, limiting cash demands and aligning incentives.
-4. Retained existing management and used incentives to keep the businesses running: Newman saw himself as a capital allocator at a holding company, rather than personally taking on every operating task.
+Union was earning about $3 million a year before tax. P&R could use its tax losses to shelter those earnings. The second purchase, Acme Boot, cost $3.2 million. P&R again paid part of the price with interest-free notes. The letter gives no repayment formula for Acme.
 
 ## 4. What the Case Can Illustrate
 

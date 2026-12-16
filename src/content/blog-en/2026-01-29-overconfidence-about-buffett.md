@@ -20,9 +20,7 @@ The authors examine Berkshire's 13F holdings disclosures, covering roughly 1980 
 
 Stock prices do rise a little at disclosure, but the adjustment is far from complete.
 
-More importantly, prices continue to drift after disclosure. Even investors who follow with a delay may see prices keep rising.
-
-The market does not immediately absorb all the information in Buffett's purchases. That information may instead be reflected in prices gradually over the following period.
+On average, the stocks Berkshire added continued to rise after disclosure. Researchers call this continuation after the announcement price drift.
 
 ## 3. A More Striking Pattern: How Professionals Respond
 
@@ -31,9 +29,7 @@ The paper documents a notable pattern: when disclosures show that Berkshire has 
 1. Institutional ownership actually declines, suggesting selling.
 2. Analyst recommendations deteriorate, suggesting downgrades or a more pessimistic outlook.
 
-The authors suggest that this may relate to overconfidence and to underestimating the importance of public information. Many professionals put greater faith in their own judgment, leading them to react slowly to changes in Buffett's holdings or even trade against them.
-
-Consequently, the information continues to be incorporated into prices gradually after disclosure.
+The authors suggest that professionals may have trusted their own estimates too much and given public information too little weight. Holdings and ratings show how they acted. Neither directly measures their confidence.
 
 <details>
 <summary>Sources, dates and limits</summary>

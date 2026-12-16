@@ -20,18 +20,13 @@ Dempster originally made windmills, water pumps, and irrigation equipment. By th
 
 ## 3. Why Buffett Bought It
 
-The key was valuation.
-
 According to its 1961 balance sheet, the company had book net assets of about $4.6 million, or approximately $76.5 per share. Buffett applied steep discounts to these figures:
 
 1. Receivables were valued at 85%.
 2. Inventory was valued at 60%.
 3. Liabilities were counted at 100%.
 
-Even under this conservative calculation, he put the company's quick realizable value at roughly $35 per share. His average purchase price was about $28 per share, which meant:
-
-1. A discount of approximately 63% to book net assets.
-2. A price approximately 20% below his own conservative valuation.
+After marking down the assets and deducting liabilities in full, Buffett put realizable value at about $35 a share. The partnership paid about $28 on average, a discount of roughly 20% to that estimate and 63% to book value.
 
 In the terminology of his teacher Graham, this extreme discount made it a net-net: a stock trading below its net current asset value per share.
 
@@ -54,7 +49,7 @@ Buffett later brought in Harry Bottle to take over management. Bottle took sever
 4. Disposed of old inventory.
 5. Used the released funds to repay debt and buy securities.
 
-Buffett’s average purchase cost was about $28 per share. After the operating-asset sale and securities gains in 1963, realized value was approximately $80 per share; this was not a quoted market price.
+By 1963 the sale of the operating assets and the results of the securities portfolio together brought realized value to about $80 a share. That figure includes investment gains during the turnaround, so it tells us little about what the original inventory was worth in 1961.
 
 The turnaround consumed considerable effort and further prompted Buffett to consider whether he should continue with the cigar-butt approach to investing.
 

@@ -41,11 +41,7 @@ The company subsequently did make a $50-per-share distribution. Buffett later sa
 
 ## 4. What Can We Learn?
 
-Three points in the Union Street Railway case are worth remembering:
-
-1. This was a classic cigar-butt investment, with the purchase thesis based primarily on discounts to net assets and net cash.
-2. Buying cheaply does not automatically produce a return. Capital allocation decisions are often needed to deliver value to shareholders. In this case, the key catalyst was a return of capital.
-3. Buffett, then only 22 or 23, experienced the rewards of cigar-butt investing through this investment. He encountered relatively cooperative management and had yet to experience the most difficult aspects of this approach, such as prolonged dealings with managers resistant to change, along with the resulting execution costs and organizational friction.
+At purchase, the cash belonged to the company. Only after the $50 distribution could shareholders decide for themselves where to put the money. To estimate the annual return, we also need to know how long they waited.
 
 <details>
 <summary>Sources, dates and limits</summary>

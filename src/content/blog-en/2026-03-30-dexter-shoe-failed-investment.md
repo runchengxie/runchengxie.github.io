@@ -27,11 +27,7 @@ Instead, the enduring business advantage he thought he had identified disappeare
 
 ## 3. A Costly Choice of Payment
 
-Payment in Berkshire shares further increased the opportunity cost of the transaction.
-
-Had he paid cash, the loss would have been roughly the original $400-million-plus purchase price.
-
-In his 2007 shareholder letter, Buffett reflected that the real cost to shareholders had reached $3.5 billion, because he had exchanged 1.6% ownership of Berkshire for a business that later became worthless.
+In 1993 Berkshire gave the sellers a 1.6% stake in the company. In his 2007 letter Buffett valued that stake at about $3.5 billion to show what shareholders had given up. The acquisition price and the later estimate value the same shares at different dates. Adding them would count the payment twice.
 
 In 2014, Buffett calculated it again: the Berkshire shares he had handed over were now worth about $5.7 billion.
 
