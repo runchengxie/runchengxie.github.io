@@ -5,15 +5,9 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Investment Failures]
 ---
 
-Buffett invested in U.S. airlines on two separate occasions. The first was in 1989, when he bought convertible preferred stock in USAir, later renamed US Airways. The second began in 2016, when he bought common shares in the four largest U.S. airlines.
+Buffett’s 1989 investment in USAir convertible preferred shares recovered from a steep paper loss and eventually turned a profit. The common shares of four major U.S. airlines he began buying in 2016 showed substantial gains in 2019, yet Berkshire sold at a loss in 2020. The two kinds of shares gave Berkshire different rights.
 
-## Source dates and applicability
-
-This article separates USAir in 1989–1998, four airline holdings in 2016–2020, and the cited Delta disclosures through June 30, 2026. Annual letters generally follow their reporting years; holdings dates differ from filing dates. As of October 30, 2026, this review has rechecked the dates and share counts in both 13G filings, without freshly checking every 13F or establishing more recent changes. Exact 2020 exit losses and 2026 decision attribution retain the source limitations stated below.
-
-## Investment Outcome
-
-When Buffett first invested in USAir, he misjudged the company's operating risks, and the investment suffered a substantial unrealized loss. USAir later returned to profitability, and Berkshire ultimately exited at a profit. On his second venture into airline stocks, he judged that the industry's structure had improved, and the holdings had accumulated substantial unrealized gains by 2019. The pandemic hit the airline industry in 2020, and Berkshire subsequently sold its entire position at a loss.
+USAir eventually returned to profitability. On the second occasion Buffett believed industry conditions had improved before the pandemic hit in 2020.
 
 ## 1. Why He Bought USAir in 1989
 
@@ -84,6 +78,13 @@ In the second quarter, Berkshire increased its holding to approximately 57.3 mil
 Wall Street Journal reporter Krystal Hur wrote in a public introduction to her reporting that Buffett had told her directly he was not involved in the Delta investment. This is the reporter’s account of her interview; the 13G itself does not identify the investment decision-maker. Greg Abel has not yet publicly provided a full explanation of the reasons for buying Delta either.
 
 Of the four airlines, only Delta appears in Berkshire’s public 13F holdings tables for the first and second quarters of 2026; American, Southwest, and United are not listed. Whether Abel sees value in broader changes across the airline industry or in Delta's own competitiveness and valuation remains a question for further information.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+This article separates USAir in 1989–1998, four airline holdings in 2016–2020, and the cited Delta disclosures through June 30, 2026. Annual letters generally follow their reporting years; holdings dates differ from filing dates. As of October 30, 2026, this review has rechecked the dates and share counts in both 13G filings, without freshly checking every 13F or establishing more recent changes. Exact 2020 exit losses and 2026 decision attribution retain the source limitations stated below.
+
+</details>
 
 ## References
 

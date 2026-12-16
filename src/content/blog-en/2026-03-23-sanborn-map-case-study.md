@@ -5,30 +5,17 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Cigar-Butt Investing]
 ---
 
-Sanborn Map's securities were worth more than the company's market capitalization. Buffett bought shares and helped arrange an exchange through which shareholders received part of those assets, linking realization of the discount to shareholder action.
-
-## Source dates and applicability
-
-The case concerns the late 1950s and 1960. Its main source is the partnership letter issued January 30, 1961 about 1960; the 2005 Q&A is a later recollection. As of October 2026, the case illustrates asset discounts and shareholder action. Historical tax arrangements and market conditions require separate assessment, and the 50% remark is no present return promise.
+In the late 1950s, Sanborn Map held about $7 million in stocks and bonds. The entire company traded for roughly $4.73 million. How could shareholders get their share of those securities?
 
 ## 1. The Map Business and Its Securities Assets
 
-Sanborn Map was originally a good business with a strong monopoly position. Later, its main customers, insurance companies, switched to using individual building risk cards for underwriting; revenue from its map business fell sharply, and it gradually became a declining industry.
+Insurers once used Sanborn maps to assess fire risk. As customers switched to risk cards for individual buildings, map revenue fell.
 
-Buffett discovered that the securities portfolio on its books was worth more than the market capitalization of the entire company, while its core business still had some earning power. He therefore increased his stake and sought support from other shareholders to unlock that value.
+## 2. How Sanborn earned its fees
 
-## 2. Why Buffett Bought It
+The maps recorded building materials, windows, water pipes and nearby structures. Insurers could share the same survey, and Sanborn charged for subscriptions and updates.
 
-Sanborn originally produced fire insurance maps. Insurers relied on these extraordinarily detailed maps to assess buildings' fire risks, including building materials, windows, water pipes, surrounding structures, and more. The business had several powerful characteristics:
-
-1. High upfront investment, but low subsequent maintenance costs.
-2. Once a city had been mapped, it was difficult for newcomers to enter.
-3. Customers needed standardization, making a single nationwide mapping system valuable.
-4. Long-term revenue came from subscriptions and revision fees, providing a high-quality, sustainable income stream.
-
-This was a classic early information monopoly: invest capital to build a database, then profit from economies of scale and barriers to entry. In today's terms, you could think of it as a specialized data services company.
-
-## 3. The Layers of Value Buffett Saw
+## 3. What remained of the map business and the portfolio
 
 The first layer: the core business had deteriorated, but it was not beyond repair.
 
@@ -37,13 +24,9 @@ The first layer: the core business had deteriorated, but it was not beyond repai
 3. In 1958–1959, the map business remained profitable after tax, but annual after-tax profits had fallen below $100,000.
 4. The company as a whole remained profitable and also earned investment income.
 
-The second layer: the real value was on the balance sheet.
+At market prices, the securities alone exceeded the company’s market capitalization by about $2.27 million.
 
-Sanborn's total market capitalization at the time was about $4.73 million, but the basket of stocks and bonds it held had a market value of about $7 million.
-
-## 4. Buffett Personally Drove Changes to Unlock Value
-
-Cigar-butt investments often require active investor involvement; waiting for the market to correct itself is usually not enough. This work is tedious and demanding, which was also one reason Buffett gradually reduced this type of investing later on.
+## 4. How shareholders obtained the securities
 
 Over two to three years, Buffett carried out the following steps:
 
@@ -54,6 +37,13 @@ Over two to three years, Buffett carried out the following steps:
 5. Left capital in the map business to give it a chance to improve operations.
 
 This process was already very close to what would later be called activist investing: taking an active role in realizing a company's value.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case concerns the late 1950s and 1960. Its main source is the partnership letter issued January 30, 1961 about 1960; the 2005 Q&A is a later recollection. As of October 2026, the case illustrates asset discounts and shareholder action. Historical tax arrangements and market conditions require separate assessment, and the 50% remark is no present return promise.
+
+</details>
 
 ## References
 

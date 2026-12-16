@@ -2,24 +2,12 @@
 title: "Buffett's Marshall-Wells Investment"
 date: 2026-03-28
 reviewedAt: 2026-10-30
-categories: [Investing, Buffett, Case Studies, Investment Failures]
+categories: [Investing, Buffett, Case Studies]
 ---
 
-Marshall-Wells's low valuation attracted the young Buffett, but subsequent operating decline weakened the appeal of the discount. Available interviews and secondary archival research do not independently reconstruct his full trading profit or loss.
-
-## Source dates and applicability
-
-The case concerns the 1950s. Sources include a 1989 interview, a 2008 biography and a 2024 secondary archival study. As of October 2026, the relationship between low valuation and declining operations remains relevant, but full transaction records are unavailable. Exit profit or loss is not independently confirmed here, which limits the failed-investment classification.
-
-## Investment Outcome
-
-The Marshall-Wells investment began with a low-valuation case, but the price discount alone does not explain the subsequent return.
-
-The second step, earning a return, often requires an additional catalyst, such as a competitive advantage, capital allocation, improvements to the business model, or a change in control.
+Buffett attended a Marshall-Wells shareholder meeting while studying at Columbia. The shares looked cheap, but the business was deteriorating. A later account puts his exit near break-even. Without the trade records, the exact result remains uncertain.
 
 ## 1. Why Buffett Bought It
-
-Buffett attended a Marshall-Wells shareholder meeting while he was studying at Columbia.
 
 To attend the Marshall-Wells shareholder meeting, he even asked his teacher David Dodd whether he could miss a class. He went only after Dodd agreed.
 
@@ -54,6 +42,13 @@ Secondary research attributes the operating difficulties to industry changes and
 5. The old-fashioned wholesale structure of companies like Marshall-Wells was too cumbersome, and they gradually lost their advantages.
 
 Buffett did not get involved in managing the company at the time. He was still a student, and even if he had wanted to intervene, doing so would have been difficult. Simply expecting an undervalued stock to return quickly to fair value was therefore unrealistic.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case concerns the 1950s. Sources include a 1989 interview, a 2008 biography and a 2024 secondary archival study. As of October 2026, the relationship between low valuation and declining operations remains relevant, but full transaction records are unavailable. Exit profit or loss is not independently confirmed here.
+
+</details>
 
 ## References
 

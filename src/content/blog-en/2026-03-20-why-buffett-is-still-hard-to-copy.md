@@ -5,11 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Paper Reviews, Asset Pricing]
 ---
 
-Hou and coauthors find that q-factor models do not fully explain Berkshire's historical excess returns. This concerns model explanatory power and does not directly evaluate every quantitative fund's actual performance.
-
-## Source dates and applicability
-
-The main source is The Economics of Security Analysis, published in 2024; its Berkshire test covers February 1968–December 2020. The 2017 working paper supplies theoretical background. As of October 2026, the historical residual alpha remains a research question. No updated sample is tested here, so it establishes neither present replication performance nor the cause of the residual.
+How much of Berkshire’s excess return from February 1968 to December 2020 can stock characteristics explain? Hou and his coauthors found that the q-factor model left some of it unexplained. That residual tells us little about how a fund trying to copy Buffett today would perform.
 
 ## 1. Quantitative Researchers Have Already Tried Systematic Replication
 
@@ -46,6 +42,13 @@ Another surprising result concerns expected growth, which the researchers had as
 The paper discusses limitations of accounting measurement, including how R&D, advertising and employee training affect profitability and investment measures. Extending that discussion, this article suggests that management quality, long-term capital allocation and organizational capabilities may also contribute to the gap between the model and Buffett’s decisions; these explanations are not directly tested by the paper.
 
 The q / q5 models explain part of Berkshire's historical returns. The unexplained component remains a model residual; identifying it as judgment or another ability would require further evidence.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The main source is The Economics of Security Analysis, published in 2024; its Berkshire test covers February 1968–December 2020. The 2017 working paper supplies theoretical background. As of October 2026, the historical residual alpha remains a research question. No updated sample is tested here, so it establishes neither present replication performance nor the cause of the residual.
+
+</details>
 
 ## 4. References
 

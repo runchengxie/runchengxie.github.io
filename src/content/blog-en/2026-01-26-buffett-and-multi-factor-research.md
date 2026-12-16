@@ -5,13 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Paper Reviews, Quantitative Research]
 ---
 
-Multifactor studies link valuation and profitability to historical average returns. These findings overlap with Buffett's discussions of business quality and purchase price, although the methods and samples differ.
-
-## Source dates and applicability
-
-The main papers were published from 1992 to 2015. Carhart studies funds from 1962 to 1993; the momentum and profitability studies use separate historical samples. Shareholder letters are named for the reporting year and generally issued the following year. As of October 2026, these sources support a comparison of investment ideas, without a new test of recent returns or current implementation costs.
-
-Many of their findings echo Buffett's experience. Here are four of the most representative points of overlap.
+Buffett cares about how much a business earns and what he pays for it. What happens when researchers turn those two considerations into stock selection rules? Several factor studies offer a historical comparison.
 
 ## 1. Novy-Marx's Finding: Both Cheap and Good
 
@@ -38,6 +32,13 @@ In his [1983 shareholder letter](https://www.berkshirehathaway.com/letters/1983.
 One major difference between Buffett and these quantitative studies concerns short-term momentum. Jegadeesh and Titman's research shows that buying past winners and selling past losers produces significantly positive returns over holding periods of 3 to 12 months. The most successful 12-month/3-month strategy earns approximately 1.31% per month, with results affected by whether the most recent week is skipped.
 
 This comparison concerns Buffett's public discussions of business analysis and the papers' short-term momentum signals. They use different information and holding periods; these papers alone do not establish which approach performs better in the current market.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The main papers were published from 1992 to 2015. Carhart studies funds from 1962 to 1993; the momentum and profitability studies use separate historical samples. Shareholder letters are named for the reporting year and generally issued the following year. As of October 2026, these sources support a comparison of investment ideas, without a new test of recent returns or current implementation costs.
+
+</details>
 
 ## 5. References
 

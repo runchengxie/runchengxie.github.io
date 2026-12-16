@@ -5,11 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Paper Reviews, Market Behavior]
 ---
 
-Hughes, Liu and Zhang study Berkshire's holdings disclosures from 1980 to 2006 and find that prices continue adjusting afterward. Their historical evidence makes copying returns and the incorporation of public information into prices testable questions.
-
-## Source dates and applicability
-
-This review uses the working paper dated July 5, 2010 and holdings from 1980–2006. As of October 2026, its findings describe historical reactions to disclosures. They do not establish a current copying opportunity; this article does not test later data or changes in information dissemination and market participation.
+By the time Berkshire reports a purchase, anyone following the trade is already late. Did prices keep moving after disclosure? Hughes, Liu and Zhang found that they did in their 1980–2006 sample.
 
 The paper also observes some professional investors trading in the opposite direction after Berkshire disclosed an increase in a holding. The authors consider overconfidence as one explanation, while the observed behavior does not describe every institution.
 
@@ -38,6 +34,13 @@ The paper documents a notable pattern: when disclosures show that Berkshire has 
 The authors suggest that this may relate to overconfidence and to underestimating the importance of public information. Many professionals put greater faith in their own judgment, leading them to react slowly to changes in Buffett's holdings or even trade against them.
 
 Consequently, the information continues to be incorporated into prices gradually after disclosure.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+This review uses the working paper dated July 5, 2010 and holdings from 1980–2006. As of October 2026, its findings describe historical reactions to disclosures. They do not establish a current copying opportunity; this article does not test later data or changes in information dissemination and market participation.
+
+</details>
 
 ## 4. References
 

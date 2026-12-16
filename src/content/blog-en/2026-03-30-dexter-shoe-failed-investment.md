@@ -5,15 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Investment Failures]
 ---
 
-Buffett acquired Dexter Shoe with Berkshire shares in 1993 and later acknowledged misjudging its competitive advantage. As the business lost its value, the Berkshire shares paid for it continued appreciating, increasing the transaction's opportunity cost.
-
-## Source dates and applicability
-
-The acquisition occurred in 1993. Later assessments use reporting-year materials from 2000–2016, with shareholder letters generally issued the following year. The $3.5 billion, $5.7 billion and over $6 billion figures value the shares at different retrospective dates. As of October 2026, the case illustrates competitive-advantage risk and stock-payment opportunity cost. These amounts are not current valuations or same-year cash losses.
-
-## Investment Outcome
-
-Buffett acquired Dexter Shoe in 1993 believing it had a durable competitive advantage, only to see the business decline over the next few years. Because he paid with Berkshire shares, the investment effectively meant shareholders gave up 1.6% of Berkshire in exchange for a business that ultimately became worthless.
+In 1993 Berkshire gave up 1.6% of its own shares to buy Dexter Shoe. The competitive advantage Buffett had counted on vanished within a few years. The shoe business eventually became worthless while the Berkshire shares he handed over kept appreciating.
 
 ## 1. What the Company Looked Like at the Time
 
@@ -46,6 +38,13 @@ In 2014, Buffett calculated it again: the Berkshire shares he had handed over we
 In the 2016 reporting-year letter, he stated that the 25,203 shares were worth more than $6 billion at that year-end.
 
 Dexter's continuing deterioration also had social consequences. In his 2015 shareholder letter, Buffett noted that the collapse of Dexter Shoe had cost about 1,600 employees their jobs in a small town in Maine.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The acquisition occurred in 1993. Later assessments use reporting-year materials from 2000–2016, with shareholder letters generally issued the following year. The $3.5 billion, $5.7 billion and over $6 billion figures value the shares at different retrospective dates. As of October 2026, the case illustrates competitive-advantage risk and stock-payment opportunity cost. These amounts are not current valuations or same-year cash losses.
+
+</details>
 
 ## References
 

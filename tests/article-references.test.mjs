@@ -24,6 +24,9 @@ test('articles distinguish original publication, text review and source applicab
   const original=text.match(/^date: (\d{4}-\d{2}-\d{2})$/m)?.[1];
   const reviewed=text.match(/^reviewedAt: (\d{4}-\d{2}-\d{2})$/m)?.[1];
   assert(original && reviewed && reviewed>=original,`${directory}/${file}: invalid temporal metadata`);
-  assert.match(text,directory==='blog'?/## 资料时间与适用范围/:/## Source dates and applicability/);
+  const note=text.match(/<details>\s*<summary>[^<]+<\/summary>\s*([^<]+)<\/details>/u);
+  assert.ok(note && note.index > text.indexOf('## '), file+' needs a source note after the opening');
+  assert.match(note[1],/(?:19|20)\d{2}/,file+' needs dated evidence');
+  assert.ok(note[1].trim().length>40,file+' needs an explanation of scope');
  }
 });

@@ -5,11 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Paper Reviews, Leverage and Quality]
 ---
 
-AQR's Buffett's Alpha connects Berkshire's historical returns with its holdings and financing. The researchers find that inexpensive leverage and a preference for high-quality businesses explain a substantial part of those returns.
-
-## Source dates and applicability
-
-Buffett's Alpha was published in 2018, studies 1976–2017, and has a 2019 correction. Leverage and float costs here are historical estimates. As of October 2026, financing and factor exposures remain useful analytical concepts; the sample averages do not describe Berkshire's current balance sheet or establish returns available today.
+How much did Berkshire pay to finance its investments? The authors of Buffett’s Alpha looked at the money Berkshire could invest between collecting insurance premiums and paying claims, alongside the stocks it owned.
 
 ## 1. Berkshire Uses Leverage
 
@@ -39,6 +35,13 @@ As a result, high-risk assets may become overpriced while low-risk assets become
 The parts that are truly difficult to replicate are usually obtaining financing of comparable quality and enduring fluctuations over long periods. Selecting low-beta stocks is only part of the process.
 
 AQR concludes by noting that Buffett's return history also includes difficult stretches. What matters is his ability to stick with the strategy over the long term and survive periods that would force other investors to liquidate.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+Buffett's Alpha was published in 2018, studies 1976–2017, and has a 2019 correction. Leverage and float costs here are historical estimates. As of October 2026, financing and factor exposures remain useful analytical concepts; the sample averages do not describe Berkshire's current balance sheet or establish returns available today.
+
+</details>
 
 ## 4. References
 
