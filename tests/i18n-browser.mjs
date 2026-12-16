@@ -105,7 +105,7 @@ try {
     Storage.prototype.setItem=()=>{throw new Error('Storage blocked');};
   });
   const restrictedPage=await restricted.newPage();
-  restrictedPage.on('pageerror',error=>errors.push(error.message));
+  restrictedPage.on('pageerror',error=>errors.push(restrictedPage.url()+' '+error.message));
   await restrictedPage.goto(origin);
   await restrictedPage.waitForURL(`${origin}/en/`);
   await restrictedPage.locator('[data-locale="zh"]').click();

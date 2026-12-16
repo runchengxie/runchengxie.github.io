@@ -42,6 +42,27 @@ function isCurrent(href: string): boolean {
 <html lang={languageTag(locale)}>
   <head>
     <meta charset="UTF-8" />
+    <style is:inline>@view-transition { navigation: auto; }</style>
+    <script is:inline>
+      // Opt in before external styles load. Keep language switches and
+      // redirect pages on the ordinary navigation path.
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          const transition = event.viewTransition;
+          if (!transition) return;
+          const activation = event.activation ?? window.navigation?.activation;
+          const url = name === 'pageswap' ? activation?.entry?.url : activation?.from?.url;
+          const locale = location.pathname.split('/')[1];
+          transition.ready.catch(error => {
+            if (!['AbortError','InvalidStateError','TimeoutError'].includes(error.name)) throw error;
+          });
+          if (!url || !new URL(url).pathname.startsWith('/' + locale + '/') ||
+              matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            transition.skipTransition();
+          }
+        });
+      }
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
@@ -82,16 +103,6 @@ function isCurrent(href: string): boolean {
       })();
     </script>
     <slot name="head" />
-  <script is:inline>
-      // A legacy redirect or an external project may not opt into transitions.
-      for (const name of ['pageswap', 'pagereveal']) {
-        addEventListener(name, event => {
-          event.viewTransition?.ready.catch(error => {
-            if (!['AbortError','InvalidStateError','TimeoutError'].includes(error.name)) throw error;
-          });
-        });
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
