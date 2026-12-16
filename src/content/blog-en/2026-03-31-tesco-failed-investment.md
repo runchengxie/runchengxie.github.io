@@ -15,7 +15,7 @@ By the end of 2012, Berkshire held 415 million Tesco shares at a cost of about $
 
 ## 2. Signs of Deterioration Had Appeared, but He Still Sold Too Slowly
 
-In January 2012, Berkshire increased its Tesco stake from 3.21% to 5.08%. Tesco had already issued a profit warning. The percentages still need checking against the original ownership-change notice, and this article has not verified the complete decision record.
+Tesco had already warned on profits when Berkshire added to its stake in early 2012. I have yet to verify the full ownership notice or the reasoning behind the purchase, so the exact change in ownership remains open.
 
 The real problems began accumulating before the accounting scandal came to light.
 
@@ -23,15 +23,11 @@ By July 2014, Kantar data showed that Tesco's U.K. market share had fallen from 
 
 For a low-margin supermarket business that depends on turnover and scale, even a small loss of market share can have a much uglier effect on the income statement.
 
-Buffett did notice the problems; he simply acted too slowly.
+In his 2014 letter Buffett recalled growing disenchanted with Tesco’s management in 2013. That year he sold 114 million shares at a profit of $43 million. The sale represented about 27% of the 415 million shares Berkshire held at the end of 2012.
 
-According to his own account in the 2014 shareholder letter, he had become somewhat disenchanted with the management in 2013 and sold 114 million shares for a $43 million profit, but retained most of the position.
-
-He later called this behavior `dawdling`. Munger was less forgiving, calling this kind of behavior `thumb-sucking`.
+What he regretted was how slowly he sold.
 
 ## 3. The Accounting Problems Quickly Turned the Loss into Reality
-
-In 2014, the situation began deteriorating more rapidly.
 
 Buffett wrote in his letter that Tesco's problems worsened month by month, with falling market share, shrinking margins, and emerging accounting problems.
 

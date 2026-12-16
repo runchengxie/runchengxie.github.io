@@ -29,9 +29,9 @@ In his [1983 shareholder letter](https://www.berkshirehathaway.com/letters/1983.
 
 ## 4. The Main Disagreement: Short-Term Investment Opportunities
 
-One major difference between Buffett and these quantitative studies concerns short-term momentum. Jegadeesh and Titman's research shows that buying past winners and selling past losers produces significantly positive returns over holding periods of 3 to 12 months. The most successful 12-month/3-month strategy earns approximately 1.31% per month, with results affected by whether the most recent week is skipped.
+Jegadeesh and Titman ranked stocks by past returns, bought the winners and sold the losers. Strategies held for 3 to 12 months earned significantly positive returns in their sample. One version that ranked stocks over 12 months and held them for 3 averaged about 1.31% a month. Leaving a week between ranking and trading also affected returns.
 
-This comparison concerns Buffett's public discussions of business analysis and the papers' short-term momentum signals. They use different information and holding periods; these papers alone do not establish which approach performs better in the current market.
+The ranking uses past returns alone. It leaves out the profitability and reinvestment opportunities Buffett discusses when assessing a business. Comparing the two approaches today would require a separate test on the same stocks over the same holding periods.
 
 <details>
 <summary>Sources, dates and limits</summary>

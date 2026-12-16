@@ -17,9 +17,7 @@ Starting from the security analysis framework used by Buffett and his teachers G
 
 Their underlying theory is called the investment CAPM, or investment-based asset pricing.
 
-The name sounds complicated, but the intuition is simple: stock prices must ultimately connect to a company's investment decisions, returns on investment, and the return required by the market.
-
-This framework connects stock analysis with business operations.
+When deciding whether to invest another dollar, a company weighs what that dollar can earn against the cost of raising it. The authors start with that decision and ask how corporate investment and profitability relate to expected stock returns.
 
 They identify three core dimensions of pricing that should sound familiar to anyone who knows Buffett:
 

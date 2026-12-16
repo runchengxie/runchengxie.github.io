@@ -25,11 +25,9 @@ The company's past operating record was also very good: over many years before a
 
 ## 2. Why He Soon Sold
 
-After attending the shareholder meeting, Buffett quickly realized that financial statements alone could not give him a complete understanding of a company.
+The biographical account describes Buffett’s impression that management treated the meeting as a formality. A minority shareholder buying at a discount to inventory could read the carrying value in the accounts. What management planned to do with that inventory was harder to tell.
 
-At the meeting, he found management's attitude extremely perfunctory, as if it were merely completing a legal formality, with little sense of accountability to shareholders. This deeply irritated the young Buffett.
-
-He also later found other opportunities, so he soon exited the investment, earning almost nothing on paper and coming close to a small loss.
+Secondary accounts mention other investment opportunities and put the result near break-even. Without the original trade records, I cannot independently establish the outcome or why Buffett sold.
 
 ## 3. Reviewing the Investment
 

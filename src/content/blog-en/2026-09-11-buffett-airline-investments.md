@@ -11,13 +11,11 @@ USAir eventually returned to profitability. On the second occasion Buffett belie
 
 ## 1. Why He Bought USAir in 1989
 
-In 1989, Berkshire invested $358 million in USAir convertible preferred stock. The preferred shares paid a 9.25% dividend and could also be converted into common shares. Buffett mentioned the transaction in his [1989 shareholder letter](https://www.berkshirehathaway.com/letters/1989.html).
+In 1989 Berkshire spent $358 million on USAir convertible preferred shares with a 9.25% annual dividend rate.
 
-Buffett considered the airline industry difficult to assess. What appealed to him was the protection offered by preferred stock.
+The [1989 letter](https://www.berkshirehathaway.com/letters/1989.html) gives two more terms. USAir had to redeem the preferred shares in ten years. Berkshire had the option to convert them into common stock at $60 a share.
 
-Preferred stock has an agreed fixed dividend rate, with dividends paid before those on common stock. In a liquidation, preferred shareholders also rank ahead of common shareholders, although they remain behind creditors. If the business improved, Berkshire could convert the preferred shares into common stock and benefit from a rising share price.
-
-Under the security's terms, the investment offered both a fixed dividend and a conversion right. It could collect dividends when the business performed moderately well and participate in share-price gains if performance improved substantially.
+Preferred holders had priority over common shareholders for dividends but ranked behind creditors in liquidation. Timely dividends and redemption still depended on USAir’s ability to pay.
 
 Buffett later discovered that he had underestimated the airline's operating risks.
 
@@ -45,7 +43,7 @@ Around 2016, Buffett judged that the competitive environment had improved. In th
 
 Their valuations were also low, and they were buying back large amounts of stock. Buffett believed that even if the industry's overall value grew only modestly, long-term shareholders' ownership per share would still increase as long as the companies continued repurchasing stock at low prices.
 
-Drawing on the lessons of his earlier USAir investment, he bought Delta, Southwest, United, and American this time, spreading the operating risk across several companies. The [investment schedule](https://berkshirehathaway.com/letters/2016ltr.pdf) in the 2016 annual report shows that Berkshire already held shares in three of these airlines at year-end. The American Airlines position appeared in subsequent disclosures.
+This time Berkshire spread its investment across four airlines’ common shares. The [2016 annual report](https://berkshirehathaway.com/letters/2016ltr.pdf) lists Delta, Southwest and United among the large holdings. That table alone cannot date the first purchase of American Airlines.
 
 ## 4. By 2019, the Investment Had Actually Performed Well
 
