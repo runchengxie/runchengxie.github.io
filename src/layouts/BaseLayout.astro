@@ -82,6 +82,16 @@ function isCurrent(href: string): boolean {
       })();
     </script>
     <slot name="head" />
+  <script is:inline>
+      // A legacy redirect or an external project may not opt into transitions.
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          event.viewTransition?.ready.catch(error => {
+            if (!['AbortError','InvalidStateError','TimeoutError'].includes(error.name)) throw error;
+          });
+        });
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>

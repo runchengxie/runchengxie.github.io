@@ -29,9 +29,9 @@ export async function verifyMotion({browser,origin}) {
  assert.equal(events.filter(event=>event.name==='cover-tile-out').length,0,'focus-card decoration is retired');
  for(const event of events.filter(event=>event.name==='cover-tile-out'))assert(Number(event.timing.duration)+Number(event.timing.delay)<=180);
  await page.goto(`${origin}/zh/`);
- await page.waitForFunction(()=>window.motionEvents.filter(event=>event.name==="home-heading-in").length>=2,undefined,{timeout:3000});
+ await page.waitForTimeout(400);
  const seen=await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length);
- assert.equal(seen,2,'language switch plays the homepage intro');
+ assert.equal(seen,0,'language switch skips the homepage intro');
  const last=page.locator('#latest-heading').locator('..').locator('..');
  await last.scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.home-latest')?.getAttribute('data-revealed')==='true');
@@ -45,6 +45,7 @@ export async function verifyMotion({browser,origin}) {
   const response=await route.fetch();
   await route.fulfill({response,body:`${await response.text()}\nhtml[data-home-motion="play"] .intro-title-line,html[data-home-motion="play"] .intro-frame path{animation-delay:500ms !important}`});
  });
+ await page.evaluate(()=>{scrollTo({top:0,behavior:'instant'});sessionStorage.removeItem('home-intro-seen');});
  await page.reload();
  await page.waitForFunction(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length>=2,undefined,{timeout:3000});
  assert.equal(await page.evaluate(()=>window.motionEvents.filter(event=>event.name==='home-heading-in').length),2,'reload plays the homepage intro');

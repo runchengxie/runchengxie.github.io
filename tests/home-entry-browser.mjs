@@ -17,13 +17,17 @@ export async function verifyHomeEntry({browser,origin}){
  };
  await page.goto(`${origin}/en/`);await settled();
  assert.equal(await page.locator('[data-home-replay],.home-entry-controls').count(),0);
- await page.reload();await settled();
- await page.locator('[data-locale="zh"]').click();await settled();
- await page.goto(`${origin}/zh/about/`);await page.goBack();await settled();
+ const quiet=async()=>{
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(()=>window.entryStarts.length),0);
+ };
+ await page.reload();await quiet();
+ await page.locator('[data-locale="zh"]').click();await quiet();
+ await page.goto(`${origin}/zh/about/`);await page.goBack();await quiet();
  // Exercise the persisted-document path even on browsers that disable bfcache in tests.
- const before=await page.evaluate(()=>window.entryStarts.length);
  await page.evaluate(()=>dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
- await page.waitForFunction(count=>window.entryStarts.length===count+1,before);
+ await quiet();
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-home-motion'));
  await context.close();

@@ -1,4 +1,4 @@
-/** Play the silent intro on each homepage visit, after styles have loaded. */
+/** Play the silent intro once per tab, after styles have loaded. */
 export function initializeHomeEntry() {
   const section = document.querySelector<HTMLElement>('#home-intro');
   const frame = section?.querySelector<SVGPathElement>('.intro-frame path');
@@ -22,7 +22,11 @@ export function initializeHomeEntry() {
     pending = document.hidden;
     if (preference.matches || pending) return;
     stop();
-    // Restart cleanly when the browser restores this document from history.
+    if (location.hash || scrollY > 0 || performance.getEntriesByType('navigation').some(n => (n as PerformanceNavigationTiming).type === 'back_forward')) return;
+    try {
+      if (sessionStorage.getItem('home-intro-seen')) return;
+      sessionStorage.setItem('home-intro-seen', '1');
+    } catch { /* Storage is optional. */ }
     void section.offsetWidth;
     root.dataset.homeMotion = 'play';
     timer = setTimeout(stop, 1200);
@@ -33,7 +37,7 @@ export function initializeHomeEntry() {
   });
   preference.addEventListener('change', () => { if (preference.matches) stop(); });
   addEventListener('pagehide', () => { pending = false; stop(); });
-  addEventListener('pageshow', event => { if (event.persisted) play(); });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
     else if (pending) play();

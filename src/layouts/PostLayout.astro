@@ -38,7 +38,7 @@ const description = getExcerpt(body, locale === "en" ? 200 : 116, locale);
         <span>{countMessage(locale, "blog.reading", getReadingMinutes(body, post.collection === "blog" ? "zh" : "en"))}</span>
       </div>
       {post.data.reviewedAt && <p class="post-review"><span>{t(locale,"blog.reviewed")}</span> <time datetime={post.data.reviewedAt.toISOString().slice(0,10)}>{formatDate(post.data.reviewedAt,locale)}</time></p>}
-      <h1 lang={post.collection === "blog" ? "zh-CN" : "en"}>{post.data.title}</h1>
+      <h1 class="moving-title" style={{"--article": "post-"+encodeURIComponent(post.id).replaceAll("%","_").replaceAll(".","_")}} lang={post.collection === "blog" ? "zh-CN" : "en"}>{post.data.title}</h1>
       <ul class="tag-list" aria-label={t(locale, "blog.categories")}>
         {post.data.categories.map((category) => <li>{category}</li>)}
       </ul>

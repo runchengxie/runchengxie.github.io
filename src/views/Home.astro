@@ -52,6 +52,14 @@ const featuredProjects = projects.filter((project) => project.featured);
           <p>{t(locale,project.researchEntrance!)}</p>
           {index===0 && <>
             <p class="reading-note">{t(locale,"home.openingNote")}</p>
+            <span class="book-preview">
+              <span>{t(locale,"home.depth")}</span>
+              {[[1,67.68],[10,10.28]].map(([size,percent])=><span class="preview-line">
+                <span>{t(locale,size===1?"home.smallSell":"home.largeSell")}</span>
+                <i aria-hidden="true" style={{"--share": percent+"%"}}/>
+                <span>{percent}%</span>
+              </span>)}
+            </span>
             <span class="reading-source">{t(locale,"home.openingSource")}</span>
           </>}
           <span class="reading-arrow" aria-hidden="true">↗</span>
