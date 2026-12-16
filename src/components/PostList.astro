@@ -24,7 +24,7 @@ const { posts, locale, compact = false } = Astro.props;
           {formatShortDate(post.data.date, locale)}
         </time>
         <div lang={post.collection === "blog" ? "zh-CN" : "en"}>
-          <h2>
+          <h2 class="moving-title" style={{"--article": "post-"+encodeURIComponent(post.id).replaceAll("%","_").replaceAll(".","_")}}>
             <a href={getPostHref(post, locale)}>{post.data.title}</a>
           </h2>
           <p>{getExcerpt(post.body ?? "", compact ? (locale === "en" ? 110 : 48) : (locale === "en" ? 200 : 116), locale)}</p>

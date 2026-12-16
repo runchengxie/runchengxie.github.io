@@ -25,6 +25,7 @@ export function mount(root, o) {
   var label = root.querySelector(".ef-pwave__tl"), fill = root.querySelector(".ef-pwave__fill"), hint = root.querySelector(".ef-pwave__hint");
   var opts = {}, raf = 0, visible = true, io = null, ro = null, destroyed = false, last = 0;
   var gl = null, prog = null, vb = null, u = {}, ok = false, count = 0, pr = 1;
+  var activity = 1, compact = matchMedia("(max-width: 700px), (pointer: coarse)").matches || navigator.hardwareConcurrency <= 4;
   var time = 0, progress = 0, current = 0, vel = 0, lastLabel = "";
   var hover = 0, hoverTarget = 0;
   var mouse = { x: 0, y: 0, sx: 0, sy: 0 }, hit = [9999, 0, 9999];
@@ -97,7 +98,7 @@ export function mount(root, o) {
     gl.useProgram(prog);
     // same density as the original (48,000 over 1,020 units of depth, 22,000 with reduced motion), over the depth this
     // hero can actually see
-    count = Math.round((reduce ? 22000 : 48000) * SPAN_Z / 1020);
+    count = Math.round((reduce || compact ? 22000 : 48000) * SPAN_Z / 1020);
     var data = new Float32Array(count * 4);
     for (var i = 0; i < count; i++) {
       var x = Math.random() * 2 - 1;
@@ -117,7 +118,7 @@ export function mount(root, o) {
     return true;
   }
   function size() {
-    pr = Math.min(window.devicePixelRatio || 1, 1.8);
+    pr = Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.8);
     var w = Math.max(1, Math.round(wrap.clientWidth * pr)), h = Math.max(1, Math.round(wrap.clientHeight * pr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   }
@@ -196,7 +197,12 @@ export function mount(root, o) {
     var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
     if (!visible || document.hidden) return;
     var k = dt * 60;
-    time += dt * opts.speed;
+    // Ease to rest and release the frame loop until the next gesture.
+    activity *= Math.exp(-dt * 1.25);
+    time += dt * opts.speed * activity;
+    hoverTarget *= Math.exp(-dt * 3);
+    mouse.x *= Math.exp(-dt * 1.8);
+    mouse.y *= Math.exp(-dt * 1.8);
     var prev = current, target = progress * opts.dive;
     current += (target - current) * (1 - Math.pow(0.94, k));
     vel = k > 0 ? (current - prev) / k : 0;
@@ -205,16 +211,26 @@ export function mount(root, o) {
     hover += (hoverTarget - hover) * (1 - Math.pow(0.88, k));
     sections();
     draw();
+    if (activity < .004 && Math.abs(target - current) < .001) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  }
+  function wake(strength) {
+    activity = Math.max(activity, strength);
+    if (!raf) syncLoop();
   }
   function still() { hover = hoverTarget = 0; time = 4; current = 0; vel = 0; mouse.sx = mouse.sy = mouse.x = mouse.y = 0; sections(); draw(); }
 
   function onScroll() {
     var r = wrap.getBoundingClientRect();
+    wake(.45);
     progress = r.height > 0 ? Math.max(0, Math.min(1, -r.top / r.height)) : 0;
   }
   function onMove(e) {
     if (paused || reduce || e.pointerType === "touch") return;
-    hoverTarget = 1;
+    wake(.6);
+    hoverTarget = .55;
     var r = wrap.getBoundingClientRect();
     if (!r.width || !r.height) return;
     mouse.x = (e.clientX - r.left) / r.width * 2 - 1;
@@ -227,7 +243,7 @@ export function mount(root, o) {
   }
   function onLost(e) { e.preventDefault(); lost = true; canvas.style.display = "none"; syncLoop(); }
   function onRestored() { lost = false; ok = setup(); canvas.style.display = ok ? "" : "none"; update(); syncLoop(); }
-  function setMotion(stopped, reduced) { paused = stopped; reduce = reduced; if (reduce) still(); syncLoop(); }
+  function setMotion(stopped, reduced) { if (paused && !stopped || reduce && !reduced) activity = .6; paused = stopped; reduce = reduced; if (reduce) still(); syncLoop(); }
 
   function update(partial) {
     opts = Object.assign({}, DEF, opts, partial || {});
@@ -244,7 +260,7 @@ export function mount(root, o) {
     if (reduce) still(); else { sections(); draw(); }
   }
 
-  try { gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "high-performance" }); } catch (e) { gl = null; }
+  try { gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); } catch (e) { gl = null; }
   ok = !!gl && setup();
   if (!ok) canvas.style.display = "none";
   else { canvas.addEventListener("webglcontextlost", onLost); canvas.addEventListener("webglcontextrestored", onRestored); }

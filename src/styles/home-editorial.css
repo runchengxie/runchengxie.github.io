@@ -89,3 +89,18 @@
   .reading-index { grid-template-columns: 1fr; }
   .reading-index li:first-child { grid-row: auto; padding-bottom: 1.25rem; }
 }
+.reading-index a{position:relative}
+.reading-index a::before{content:"";position:absolute;inset:-1px 0 auto;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.reading-index a:is(:hover,:focus-visible)::before{transform:scaleX(1)}
+.reading-index a:is(:hover,:focus-visible) :is(.folio,h3){color:var(--accent)}
+.book-preview{grid-column:1/-1;display:grid;gap:.55rem;margin-top:1rem;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.preview-line{display:grid;grid-template-columns:6em 1fr 4.5em;gap:.6rem;align-items:center}
+.preview-line i{background:var(--border);height:.45rem}
+.preview-line i::before{content:"";display:block;width:var(--share);background:var(--accent);height:100%}
+.preview-line span:last-child{text-align:right}
+@media(prefers-reduced-motion:no-preference){
+ .reading-index a::before{transition:transform 280ms ease-out}
+ .reading-index :is(.reading-arrow,h3,.folio){transition:transform 160ms ease-out,color 160ms}
+ .reading-index a:is(:hover,:focus-visible) .reading-arrow{transform:translate(3px,-3px)}
+ .reading-index a:is(:hover,:focus-visible) .folio{transform:translateX(2px)}
+}

@@ -763,3 +763,9 @@ main {
 @media (pointer: coarse) {
   .intro-links a { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; }
 }
+@media(prefers-reduced-motion:no-preference){
+ .moving-title{view-transition-name:var(--article)}
+ ::view-transition-group(*){animation-duration:240ms}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
