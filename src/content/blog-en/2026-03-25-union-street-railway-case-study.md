@@ -5,15 +5,11 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Cigar-Butt Investing]
 ---
 
-Union Street Railway traded below its cash-like assets and later distributed $50 per share. Valuing the case requires distinguishing freely available cash from restricted deposits; realizing the discount also depended on an actual capital distribution.
-
-## Source dates and applicability
-
-The case mainly concerns the 1950s. The 1954 Moody's manual reports 1953 financial statements; the 2005 Q&A and 2008 biography are later recollections, and the 2024 book is secondary archival research. As of October 2026, the distinction between restricted assets and capital distributions remains useful. Some ownership and company-history details lack original records, and cash-like assets cannot all be assumed immediately distributable.
+Union Street Railway eventually returned $50 a share to shareholders. To see how much cash the company could distribute along the way, look closely at its special deposits and insurance trusts.
 
 ## 1. The Investment and Its Assets
 
-The company's share price was far below the realizable value on its balance sheet, and it later returned some of that book value to shareholders through a return of capital.
+Buffett recalled very different cash balances per share on different occasions. Restrictions on deposits matter when comparing those figures.
 
 ## 2. Introducing the Company
 
@@ -50,6 +46,13 @@ Three points in the Union Street Railway case are worth remembering:
 1. This was a classic cigar-butt investment, with the purchase thesis based primarily on discounts to net assets and net cash.
 2. Buying cheaply does not automatically produce a return. Capital allocation decisions are often needed to deliver value to shareholders. In this case, the key catalyst was a return of capital.
 3. Buffett, then only 22 or 23, experienced the rewards of cigar-butt investing through this investment. He encountered relatively cooperative management and had yet to experience the most difficult aspects of this approach, such as prolonged dealings with managers resistant to change, along with the resulting execution costs and organizational friction.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case mainly concerns the 1950s. The 1954 Moody's manual reports 1953 financial statements; the 2005 Q&A and 2008 biography are later recollections, and the 2024 book is secondary archival research. As of October 2026, the distinction between restricted assets and capital distributions remains useful. Some ownership and company-history details lack original records, and cash-like assets cannot all be assumed immediately distributable.
+
+</details>
 
 ## References
 

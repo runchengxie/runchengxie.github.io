@@ -5,18 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Paper Reviews, Corporate Governance]
 ---
 
-Bowen, Rajgopal and Venkatachalam find that Berkshire's listed investments often already match some of Buffett's publicly stated principles before purchase. Evidence of further changes after investment is weaker.
-
-## Source dates and applicability
-
-This article distinguishes the May 31, 2011 working paper from the 2014 journal publication. Public equity holdings cover 1980–2006. As of October 2026, the evidence concerns historical selection and subsequent influence, without testing later management practices or wholly owned subsidiaries. Working-paper-only portfolio results retain their separate version attribution.
-
-The researchers turn Buffett's publicly stated accounting, governance, and investment principles over the years into testable variables, then examine two questions separately:
-
-1. Before Berkshire buys them, do these companies already look more like the businesses Buffett prefers?
-2. After Berkshire becomes a shareholder, do these companies move further toward Buffett's principles?
-
-The conclusion is clear: Buffett's stock selection criteria align closely with his actual holdings, but evidence that he transforms companies after investing is weaker.
+Did Berkshire buy companies that already met Buffett’s criteria, or did they change after he became a shareholder? Bowen, Rajgopal and Venkatachalam found stronger evidence for selection in Berkshire’s public stock holdings from 1980 to 2006.
 
 ## 1. How the Paper Tests This
 
@@ -57,6 +46,13 @@ First, it studies publicly traded stock holdings, excluding Berkshire's many pri
 Second, the sample ends in 2006, so the conclusions primarily reflect Buffett's style of investing in publicly traded equities during that period.
 
 Third, most governance variables the authors can quantify are observable institutional arrangements. They struggle to capture the soft information Buffett values most, such as whether management is honest, capital allocation is skillful, or corporate culture is healthy. These factors may be among the most valuable parts of his investment ability.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+This article distinguishes the May 31, 2011 working paper from the 2014 journal publication. Public equity holdings cover 1980–2006. As of October 2026, the evidence concerns historical selection and subsequent influence, without testing later management practices or wholly owned subsidiaries. Working-paper-only portfolio results retain their separate version attribution.
+
+</details>
 
 ## 4. References
 

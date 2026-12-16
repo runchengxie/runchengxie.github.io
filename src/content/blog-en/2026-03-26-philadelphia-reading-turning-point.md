@@ -5,11 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Cigar-Butt Investing]
 ---
 
-Today, let's discuss a case that is important for understanding the evolution of Buffett's investing: Philadelphia & Reading, or P&R.
-
-## Source dates and applicability
-
-The investment and transformation took place in the 1950s. The principal retrospective is the 2001 reporting-year letter issued in 2002, supplemented by a 2024 archival study. As of October 2026, cash and tax losses remain historically relevant to the acquisitions, but historical tax and control conditions need separate assessment. Full original financial and board records remain unavailable; the account of methodological development is interpretation.
+Philadelphia & Reading’s coal business was shrinking. The company still had cash and tax losses it could carry forward. How did those help it acquire other businesses?
 
 ## 1. The Investment and Its Assets
 
@@ -45,6 +41,13 @@ Micky Newman, the son of Ben Graham's partner, took primary responsibility for c
 ## 4. What the Case Can Illustrate
 
 P&R combines an asset discount with changes in control. Applying a similar approach requires assessing influence over capital allocation and the time needed for restructuring. This article treats it as a comparison for Buffett's later methods; the shareholder letter does not establish a fixed sequence of developmental stages.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The investment and transformation took place in the 1950s. The principal retrospective is the 2001 reporting-year letter issued in 2002, supplemented by a 2024 archival study. As of October 2026, cash and tax losses remain historically relevant to the acquisitions, but historical tax and control conditions need separate assessment. Full original financial and board records remain unavailable; the account of methodological development is interpretation.
+
+</details>
 
 ## References
 

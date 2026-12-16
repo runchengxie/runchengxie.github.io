@@ -5,15 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Investment Failures]
 ---
 
-Buffett increased Berkshire's ConocoPhillips position near the peak in energy prices in 2008 without anticipating the sharp second-half decline. He subsequently acknowledged in the shareholder letter that his timing cost Berkshire several billion dollars.
-
-## Source dates and applicability
-
-The case concerns 2008 and uses that reporting year's company annual report and Berkshire letter signed February 27, 2009. Oil figures use the EIA monthly first-purchase-price series cited below. As of October 2026, the case illustrates cyclical earnings and entry-price risk. The historical integrated business structure does not describe today's ConocoPhillips, and historical oil prices do not predict current returns.
-
-## Investment Outcome
-
-After making money on PetroChina, Buffett bought ConocoPhillips, but he did not anticipate the steep decline in energy prices in the second half of 2008, and the investment cost Berkshire billions of dollars.
+Buffett added to Berkshire’s ConocoPhillips stake near the peak in oil and gas prices in 2008. Prices plunged in the second half. In his shareholder letter, Buffett put the cost of his timing at several billion dollars.
 
 ## 1. Why ConocoPhillips Caught Buffett's Attention
 
@@ -40,6 +32,13 @@ ConocoPhillips' refining operations did not sufficiently offset the fluctuations
 ConocoPhillips also became more conservative in assessing the economically recoverable value of its assets. Its downward revision to Alaskan reserves was mainly due to prices at the end of 2008 being lower than at the end of 2007. The company's year-end proved reserves also fell from 8.72 billion to 8.08 billion barrels of oil equivalent. These figures use the annual report’s E&P scope, excluding the LUKOIL investment segment and Syncrude oil sands mining reserves.
 
 Buffett was subsequently arranging fixed-income investments involving Mars–Wrigley, Goldman Sachs, and General Electric, totaling $14.5 billion. To free up cash for these investments while maintaining a certain level of cash reserves at Berkshire, he simply sold part of the ConocoPhillips stake.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case concerns 2008 and uses that reporting year's company annual report and Berkshire letter signed February 27, 2009. Oil figures use the EIA monthly first-purchase-price series cited below. As of October 2026, the case illustrates cyclical earnings and entry-price risk. The historical integrated business structure does not describe today's ConocoPhillips, and historical oil prices do not predict current returns.
+
+</details>
 
 ## References
 

@@ -5,15 +5,7 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Investment Failures]
 ---
 
-Berkshire spent $244 million on two Irish bank stocks in 2008; their year-end value was just $27 million. Buffett acknowledged misjudging their apparent cheapness. The year-end marks illustrate how deteriorating bank assets can rapidly erode equity value.
-
-## Source dates and applicability
-
-Purchases and year-end valuations refer to 2008; the reporting-year letter is signed February 27, 2009. Background uses a 2012 speech and a 2020 BIS retrospective. As of October 2026, the case remains relevant to bank asset quality and equity risk. The year-end mark is not necessarily a final realized loss, and the letter does not identify the two banks.
-
-## Investment Outcome
-
-Buffett bought shares in two Irish banks in 2008. Berkshire invested $244 million in total that year, but by the end of 2008 the holdings were worth just $27 million, an unrealized loss of nearly 89%.
+Berkshire spent $244 million on two Irish bank stocks in 2008. By year-end the stakes were worth just $27 million, a paper loss of nearly 89%. Buffett later acknowledged that the shares were far less of a bargain than he had thought.
 
 ## 1. What He Saw at the Time
 
@@ -48,6 +40,13 @@ Berkshire spent $244 million buying shares in these two Irish banks in 2008, but
 What makes this mistake worth remembering is that he treated a sufficiently cheap price as a cushion against continuing deterioration in asset quality.
 
 But in banking, if the underlying assets keep deteriorating, a stock that looks cheap on paper may not truly be cheap, and a low price does not necessarily mean the risks have been fully worked through.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+Purchases and year-end valuations refer to 2008; the reporting-year letter is signed February 27, 2009. Background uses a 2012 speech and a 2020 BIS retrospective. As of October 2026, the case remains relevant to bank asset quality and equity risk. The year-end mark is not necessarily a final realized loss, and the letter does not identify the two banks.
+
+</details>
 
 ## References
 

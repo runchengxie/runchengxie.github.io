@@ -1,19 +1,11 @@
 ---
-title: "Why Buffett Sold Tesco Too Slowly"
+title: "How a Profitable First Sale of Tesco Shares Ended in a $444 Million Loss Overall"
 date: 2026-03-31
 reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Investment Failures]
 ---
 
-Buffett had concerns about Tesco's management in 2013 but sold only part of the holding. As operating and accounting problems worsened, Berkshire ultimately recorded an approximately $444 million after-tax loss; Buffett identified his delay in selling as an error.
-
-## Source dates and applicability
-
-The case mainly covers 2012–2014. Berkshire's 2014 reporting-year letter is signed February 27, 2015; Tesco announcements date to 2014 and the FCA notice to 2017. As of October 2026, it remains a historical example of delayed selling amid deteriorating accounting information. Market shares and operating conditions refer to that period, without assessing Tesco today. Some percentages still require original-series verification.
-
-## Investment Outcome
-
-Because he took too long to sell, an investment that could still have produced a profit ultimately became a failure with a cumulative after-tax loss of approximately $444 million.
+Buffett had doubts about Tesco’s management in 2013. He sold 114 million shares at a $43 million profit and kept most of the position. By the time Berkshire sold the rest in 2014, the investment had cost it about $444 million after tax.
 
 ## 1. What the Company Looked Like at the Time
 
@@ -50,6 +42,13 @@ In December 2014, Tesco issued its fourth profit warning in five months, saying 
 By this stage, it was difficult to explain the sharp fall in the share price as a short-term market misjudgment.
 
 After Berkshire sold all its remaining shares during 2014, the investment ended with an after-tax loss of approximately $444 million. In October of that year, Buffett publicly acknowledged that investing in Tesco had been a huge mistake.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case mainly covers 2012–2014. Berkshire's 2014 reporting-year letter is signed February 27, 2015; Tesco announcements date to 2014 and the FCA notice to 2017. As of October 2026, it remains a historical example of delayed selling amid deteriorating accounting information. Market shares and operating conditions refer to that period, without assessing Tesco today. Some percentages still require original-series verification.
+
+</details>
 
 ## References
 

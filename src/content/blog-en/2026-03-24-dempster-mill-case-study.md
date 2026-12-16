@@ -5,15 +5,11 @@ reviewedAt: 2026-10-30
 categories: [Investing, Buffett, Case Studies, Cigar-Butt Investing]
 ---
 
-Buffett bought Dempster Mill below his conservative asset valuation. After taking control, he brought in Harry Bottle to improve operations and convert inventory and other assets into cash, making the outcome dependent on management and disposal.
-
-## Source dates and applicability
-
-The case covers purchases in the 1950s and control, restructuring and exit in 1961–1963. The principal letters were issued in 1962–1964 about the preceding years. As of October 2026, inventory discounts and operational changes remain useful concepts, but realizable value depends on price and disposal outcomes. The roughly $80 figure is historical realized value per share, without a test of present opportunities.
+Buffett paid about $28 a share for Dempster Mill. After marking down inventory and other assets, he estimated a quick sale would fetch about $35 a share. The roughly $80 ultimately realized per share reflected the disposal of operating assets and gains on securities.
 
 ## 1. The Investment and Its Assets
 
-Dempster was an ordinary business with declining core operations but fairly substantial assets on its books. To Buffett, companies like this could deteriorate only so fast, while their assets provided a cushion against losses.
+Dempster’s windmill business was shrinking. How much of the inventory on its books could the company actually sell?
 
 ## 2. What Was Going On at the Company?
 
@@ -61,6 +57,13 @@ Buffett later brought in Harry Bottle to take over management. Bottle took sever
 Buffett’s average purchase cost was about $28 per share. After the operating-asset sale and securities gains in 1963, realized value was approximately $80 per share; this was not a quoted market price.
 
 The turnaround consumed considerable effort and further prompted Buffett to consider whether he should continue with the cigar-butt approach to investing.
+
+<details>
+<summary>Sources, dates and limits</summary>
+
+The case covers purchases in the 1950s and control, restructuring and exit in 1961–1963. The principal letters were issued in 1962–1964 about the preceding years. As of October 2026, inventory discounts and operational changes remain useful concepts, but realizable value depends on price and disposal outcomes. The roughly $80 figure is historical realized value per share, without a test of present opportunities.
+
+</details>
 
 ## References
 
