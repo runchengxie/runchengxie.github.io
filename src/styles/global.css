@@ -733,6 +733,8 @@ main {
 .research-provenance dd { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
 .project-map > summary { font-size: 1rem; font-weight: 600; }
 #research-showcase, #featured-research { scroll-margin-top: 2rem; }
+/* PDF deep links must show the full evidence immediately. */
+.featured-research:has(:target), .featured-research:has(:target) * { animation: none; transition: none; }
 .featured-research dl { margin: 0.8rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
 .featured-research dt { color: var(--text); font-weight: 600; }
 .featured-research dd { margin: 0 0 0.6rem; }
