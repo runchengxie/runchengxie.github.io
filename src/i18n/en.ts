@@ -187,7 +187,7 @@ export default {
   "note.sourceScope": "The sources support the operating figures and statements about the US setting. Figures retain their historical dates. Current scale requires subsequent disclosures.",
   "research.updated": "Updated comparison: {selection}.",
   "featured.section": "Featured research",
-  "featured.intro": "Four public examples, each starting with one question, followed by the answer, the sample and the limitation.",
+  "featured.intro": "With my employer’s permission, I recreated these four examples from my work. I removed sensitive details and included only the parts I worked on.",
   "featured.answer": "Answer",
   "featured.scope": "Sample",
   "featured.limits": "Limitation",

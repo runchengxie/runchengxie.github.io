@@ -103,6 +103,11 @@ test('featured research keeps one stable anchor and localized public sources', (
     const section = page.match(/<section[^>]+aria-labelledby="featured-research"[\s\S]*?<\/section>/)[0];
     assert.deepEqual([...section.matchAll(/data-featured="([^"]+)"/g)].map(match => match[1]), ['etf', 'ledger', 'report', 'global']);
     for (const source of sources[locale]) assert.ok(section.includes(source), `${locale} ${source}`);
+    const introduction = section.split('<article')[0];
+    const attribution = locale === 'en'
+      ? ['employer’s permission', 'removed sensitive details', 'only the parts I worked on']
+      : ['雇主授权', '自己负责', '脱敏'];
+    for (const phrase of attribution) assert.ok(introduction.includes(phrase), phrase);
     const labels = { en: ['Answer', 'Sample', 'Limitation'], zh: ['答案', '样本', '局限'] }[locale];
     for (const article of section.match(/<article[\s\S]*?<\/article>/g)) {
       assert.equal(article.match(/<h3/g)?.length, 1);

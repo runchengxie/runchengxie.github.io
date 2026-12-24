@@ -187,7 +187,7 @@ export default {
   "note.sourceScope": "文中的经营数字和美国背景表述分别对应下列资料。数字保留资料所属年份，今天的规模需要查阅后续披露。",
   "research.updated": "已切换到{selection}。",
   "featured.section": "精选研究",
-  "featured.intro": "四个公开案例，各从一个问题开始，依次给出答案、样本和局限。",
+  "featured.intro": "经雇主授权，我将自己负责的工作脱敏后，复现为以下四个案例。",
   "featured.answer": "答案",
   "featured.scope": "样本",
   "featured.limits": "局限",
