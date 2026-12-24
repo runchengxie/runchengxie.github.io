@@ -15,13 +15,6 @@ The website keeps at most five report dates, so the dated report page can disapp
 
 ## Roles / 分工
 
-Verified: all four repositories are public under the `runchengxie` GitHub account.
-可以核实：四个仓库均公开于 GitHub 账号 `runchengxie` 名下。
+The author confirmed on 2026-12-24 that the ETF comparison, ledger check, dated report and momentum study reproduce only the parts of the work he handled. His employer authorized this disclosure with sensitive details removed. This statement covers the examples shown here and leaves the wider teams’ roles unspecified.
 
-The sources reviewed do not state who designed, coded or wrote each case. Repository ownership and commit names do not establish this, so the website makes no role claim. **Confirmation needed from Richard for each case:**
-所查来源没有说明各案例由谁设计、编写代码或撰写。仓库归属和提交署名不足以证明分工，因此网站不作陈述。**以下各项待 Richard 确认：**
-
-- [ ] ETF comparison / ETF 对照
-- [ ] Ledger check / 账本核对
-- [ ] Dated report / 当日报告
-- [ ] Momentum rule / 动量规则, including whether team work was involved / 包括是否有团队参与
+作者于 2026 年 12 月 24 日确认，ETF 对照、账本核对、当日晚报和动量规则四例只复现本人负责的部分，已获雇主授权并完成脱敏。该说明仅适用于这里展示的内容，不涉及原项目的团队分工。
