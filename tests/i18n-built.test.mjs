@@ -57,7 +57,7 @@ test('root defaults to English and old Chinese paths remain available', () => {
 test('project locales retain identical repository identities and execution owner links', () => {
   const repositoryLinks = locale => [...html(`${locale}/projects`).matchAll(
     /href="(https:\/\/github\.com\/runchengxie\/[^"?#]+)"/g,
-  )].map(match => match[1]);
+  )].map(match => match[1].replace('.zh-CN.md', '.md'));
   const english = repositoryLinks('en');
   assert.deepEqual(repositoryLinks('zh'), english);
   for (const owner of ['quant-backtest-engine', 'quant-backtest-runtime', 'quant-task-orchestrator']) {
@@ -103,6 +103,15 @@ test('featured research keeps one stable anchor and localized public sources', (
     const section = page.match(/<section[^>]+aria-labelledby="featured-research"[\s\S]*?<\/section>/)[0];
     assert.deepEqual([...section.matchAll(/data-featured="([^"]+)"/g)].map(match => match[1]), ['etf', 'ledger', 'report', 'global']);
     for (const source of sources[locale]) assert.ok(section.includes(source), `${locale} ${source}`);
+    const labels = { en: ['Answer', 'Sample', 'Limitation'], zh: ['答案', '样本', '局限'] }[locale];
+    for (const article of section.match(/<article[\s\S]*?<\/article>/g)) {
+      assert.equal(article.match(/<h3/g)?.length, 1);
+      assert.deepEqual([...article.matchAll(/<dt[^>]*>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
+      assert.equal(article.match(/github\.com\/runchengxie\/[\w-]+\/(?:blob\/[0-9a-f]{40}\/|releases\/tag\/content-base-[0-9a-f]{64}")/g)?.length, 1);
+    }
+    const synthetic = locale === 'zh' ? '合成样例' : 'ynthetic fixture';
+    const labelled = [...section.matchAll(/data-featured="([^"]+)"([\s\S]*?)<\/article>/g)].filter(match => match[2].includes(synthetic)).map(match => match[1]);
+    assert.deepEqual(labelled, ['ledger', 'global']);
     for (const figure of ['5.43%', '6.03%', '2.49%', '0.16%', '10,197.80', '1,631', '3,726']) assert.ok(section.includes(figure), figure);
   }
 });

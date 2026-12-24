@@ -11,12 +11,12 @@ const { locale } = Astro.props;
     {featuredResearch.map(({ id, project, links }) => <article class="research-panel" data-featured={id} aria-labelledby={`featured-${id}`}>
       <p class="eyebrow">{project}</p>
       <h3 id={`featured-${id}`}>{t(locale, `featured.${id}.question`)}</h3>
-      <p class="featured-finding">{t(locale, `featured.${id}.finding`)}</p>
       <dl>
+        <dt>{t(locale, "featured.answer")}</dt><dd class="featured-finding">{t(locale, `featured.${id}.finding`)}</dd>
         <dt>{t(locale, "featured.scope")}</dt><dd>{t(locale, `featured.${id}.scope`)}</dd>
         <dt>{t(locale, "featured.limits")}</dt><dd>{t(locale, `featured.${id}.limits`)}</dd>
       </dl>
-      <div class="research-links">{links.map(({ label, url }) => <a href={url[locale]}>{t(locale, label)} ↗</a>)}</div>
+      <div class="research-links">{links.map(({ label, url }) => <a href={url[locale]} aria-describedby={`featured-${id}`}>{t(locale, label)} ↗</a>)}</div>
     </article>)}
   </div>
 </section>
