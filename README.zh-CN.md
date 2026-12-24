@@ -22,3 +22,5 @@ pnpm dev
 [开发指南](docs/development.zh-CN.md)介绍安装、配置、检查命令，以及怎样添加文章。修改中英文文案时，可以参照[语言维护说明](docs/i18n.zh-CN.md)。
 
 研究面板展示独立研究项目已经发布的结果，页面会保留样本限制和来源链接。[研究展示说明](docs/research-showcase.md)（英文）解释这些结果如何加载。
+
+[研究作品集进度](docs/todo.zh-CN.md)

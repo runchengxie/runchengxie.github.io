@@ -10,7 +10,7 @@ const skippedProtocols = /^(?:data|javascript|mailto|tel):/i;
 // Independently deployed GitHub Pages sites, not routes built by this repository.
 const projectSitePaths = [
   "/a-study-in-small-caps/",
-  "/quant-backtest-engine/",
+  "/quant-alternative-data/", "/quant-backtest-engine/",
   "/quant-market-research/", "/quant-factor-observatory/", "/quant-intel-pages/",
   "/quant-market-data-platform/", "/quant-platform/", "/global-market-research/",
 ];

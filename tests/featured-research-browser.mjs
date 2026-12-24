@@ -15,6 +15,8 @@ export async function verifyFeaturedResearch({browser,origin}) {
       await page.goto('about:blank');
       await page.goto(`${origin}/${from}/projects/?from=pdf${hash}`);
       await inView(page);
+      assert.equal(await page.locator('[aria-labelledby="rd-study"] a').getAttribute('href'),
+        'https://runchengxie.github.io/quant-alternative-data/' + (from === 'zh' ? '#zh' : ''));
       assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
       const section=page.locator('.featured-research');
       assert.equal(await section.locator('article').count(),4);

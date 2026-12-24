@@ -20,3 +20,10 @@ const { locale } = Astro.props;
     </article>)}
   </div>
 </section>
+<section class="portfolio-section" aria-labelledby="rd-study">
+  <div class="section-heading"><h2 id="rd-study">{t(locale, "rd.title")}</h2></div>
+  <p class="section-description">{t(locale, "rd.body")}</p>
+  <div class="research-links">
+    <a href={`https://runchengxie.github.io/quant-alternative-data/${locale === "zh" ? "#zh" : ""}`}>{t(locale, "rd.link")} ↗</a>
+  </div>
+</section>
