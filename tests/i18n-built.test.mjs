@@ -90,3 +90,19 @@ test('ordered research links include the localized exit replay', ()=>{
     assert.ok(page.includes(locale==='zh'?'卖单放大十倍':'How hard is it'));
   }
 });
+
+test('featured research keeps one stable anchor and localized public sources', () => {
+  const sources = {
+    en: ['research/asset-implementation/?lang=en-US#', 'matched-ledger-comparison/"', '/en/reports/2026-12-18-evening/', 'research/docs/project/#demo'],
+    zh: ['research/asset-implementation/?lang=zh-CN#', 'matched-ledger-comparison.zh-CN/"', 'pages/reports/2026-12-18-evening/', '/zh-CN/docs/project/#demo'],
+  };
+  for (const locale of ['en', 'zh']) {
+    const page = html(`${locale}/projects`);
+    assert.equal(page.match(/id="featured-research"/g)?.length, 1);
+    assert.ok(page.includes('href="#featured-research"'));
+    const section = page.match(/<section[^>]+aria-labelledby="featured-research"[\s\S]*?<\/section>/)[0];
+    assert.deepEqual([...section.matchAll(/data-featured="([^"]+)"/g)].map(match => match[1]), ['etf', 'ledger', 'report', 'global']);
+    for (const source of sources[locale]) assert.ok(section.includes(source), `${locale} ${source}`);
+    for (const figure of ['5.43%', '6.03%', '2.49%', '0.16%', '10,197.80', '1,631', '3,726']) assert.ok(section.includes(figure), figure);
+  }
+});
