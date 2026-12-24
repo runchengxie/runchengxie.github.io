@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+overrides:
+  # css-select 6 needs domutils 3 APIs removed in the patched 4.x line; 7 supports it.
+  "svgo@4>css-select": ^7.0.0
