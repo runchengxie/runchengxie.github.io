@@ -18,8 +18,18 @@ export async function verifyFeaturedResearch({browser,origin}) {
       assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
       const section=page.locator('.featured-research');
       assert.equal(await section.locator('article').count(),4);
+      const lead=await section.evaluate(node=>{
+        const top=node.querySelector('h2').getBoundingClientRect().top;
+        return [...node.querySelectorAll('article:first-child :is(h3, dd)')].map(part=>part.getBoundingClientRect().bottom-top);
+      });
+      assert.equal(lead.length,4);
+      assert(Math.max(...lead)<=800,`${from} ${width} lead case does not fit one screen: ${lead}`);
       assert.equal(await section.evaluate(node=>getComputedStyle(node).opacity),'1');
-      assert.equal(await section.evaluate(node=>node.getAnimations({subtree:true}).length),0);
+      const active=await section.evaluate(node=>node.getAnimations({subtree:true}).map(a=>({
+        name:a.animationName ?? a.transitionProperty, target:a.effect?.target?.tagName,
+        className:a.effect?.target?.className
+      })));
+      assert.deepEqual(active,[],`${from} ${width} ${colorScheme} ${reducedMotion}: ${JSON.stringify(active)}`);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${from} ${width} overflows`);
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-featured]')?.dataset.featured),'etf');
