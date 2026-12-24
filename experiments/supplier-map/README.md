@@ -32,3 +32,18 @@ node experiments/supplier-map/measure.mjs
 - Each relationship adds about 19 DOM elements, all rendered at once. Measure again before using a larger set.
 - The map needs JavaScript. Without it, only a notice appears.
 - Colors follow the system theme, not the site's saved theme choice.
+
+## Mobile simulation on 2026-12-24
+
+At a93961d, Chromium 153.0.8010.12 emulated 390 × 844 with 4× CPU slowdown, 150 ms latency and 1.6 Mbps downstream. Each row is the median of five cold loads from local servers.
+
+| Page | First contentful paint (ms) | Selection through layout (ms) |
+|---|---:|---:|
+| English home | 1388 | — |
+| English projects | 1484 | — |
+| 6 relationships | 1008 | 5.1 |
+| 100 | 780 | 9.5 |
+| 500 | 1052 | 29.4 |
+| 1000 | 1376 | 61.6 |
+
+These are separate pages. The incremental cost of embedding the map remains unknown. Selection measures scripted click through synchronous layout, excluding paint. With 1000 relationships the page contained 19048 DOM nodes. Keep the small map and keyboard list for now. Test issuer filtering before scaling. Themes, keyboard, touch, reduced motion, disabled WebGL and print checks passed. All relationships are synthetic.

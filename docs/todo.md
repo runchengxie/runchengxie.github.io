@@ -2,7 +2,7 @@
 
 [简体中文](todo.zh-CN.md) · [Home](../README.md) · [Existing research panels](research-showcase.md)
 
-Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.github.io/quant-alternative-data/) is separate. Check final PDF links next. The map remains an [offline prototype](../experiments/supplier-map/README.md) pending mobile measurements.
+Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.github.io/quant-alternative-data/) is separate. Verified the featured link on PDF page two. The map remains an [offline prototype](../experiments/supplier-map/README.md) with mobile simulation results.
 
 ## First release · A short path from a PDF to evidence
 
@@ -14,6 +14,6 @@ Updated 2026-12-24. The four cases are live with [sources and roles](featured-re
 ## Optional visual experiment
 
 - [x] Prototype a two-dimensional supplier map with a keyboard-accessible relationship list. Show the source and validity period on selection.
-- [ ] Verify light and dark themes, reduced motion, disabled WebGL, touch and print. Measure mobile loading against the current page. Run `pnpm test` and `pnpm run test:browser` for site changes. Keep the simpler version if the experiment slows reading or hides evidence.
+- [x] Verify light and dark themes, reduced motion, disabled WebGL, touch and print. Measure mobile loading against the current page. Run `pnpm test` and `pnpm run test:browser` for site changes. Keep the simpler version if the experiment slows reading or hides evidence.
 
 - [ ] Before embedding results, check the public version, period, unknowns and source fallback. Test lazy-loaded 3D only if it speeds up tracing a relationship.

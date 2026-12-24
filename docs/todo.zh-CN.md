@@ -2,7 +2,7 @@
 
 [English](todo.md) · [首页](../README.zh-CN.md) · [现有研究面板](research-showcase.md)
 
-2026-12-24 更新。四例已上线，分工和来源见[核查记录](featured-research-evidence.md)。[研发年报对照](https://runchengxie.github.io/quant-alternative-data/#zh)单独列出。下一步核对简历 PDF 的最终链接。二维图仍为[离线原型](../experiments/supplier-map/README.zh-CN.md)，尚未测量移动端性能。
+2026-12-24 更新。四例已上线，分工和来源见[核查记录](featured-research-evidence.md)。[研发年报对照](https://runchengxie.github.io/quant-alternative-data/#zh)单独列出。简历第二页已验证精选作品链接。二维图仍为[离线原型](../experiments/supplier-map/README.zh-CN.md)，已记录移动端模拟结果。
 
 ## 首版 · 从 PDF 直接查到研究依据
 
@@ -14,6 +14,6 @@
 ## 可选的可视化试验
 
 - [x] 先做二维供应商关系图和支持键盘操作的关系列表。选中关系时显示来源和有效期。
-- [ ] 检查明暗主题、减少动态效果、禁用 WebGL、触屏和打印效果。对比当前页面的移动端加载速度。改站时运行 `pnpm test` 和 `pnpm run test:browser`。如果试验拖慢阅读或遮挡证据，保留简单版本。
+- [x] 检查明暗主题、减少动态效果、禁用 WebGL、触屏和打印效果。对比当前页面的移动端加载速度。改站时运行 `pnpm test` 和 `pnpm run test:browser`。如果试验拖慢阅读或遮挡证据，保留简单版本。
 
 - [ ] 嵌入前核对公开结果的版本、期间和未知项，缺少数据时仍可打开原文。仅在能加快关系查询时评估按需加载的三维图。
