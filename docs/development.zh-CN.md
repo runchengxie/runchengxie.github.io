@@ -36,7 +36,7 @@ pnpm run test:browser
 首页使用仓库内置的 Enrichr WebGL 粒子波浪，由 `src/lib/home-wave.ts` 适配，通过 `WaveBackground.astro` 渲染，不包含行情数据，也不依赖外部运行时。适配层提供暖色浅色和深色配色及本地化文字，用户主动暂停的选择保存在 `home-wave-paused`。设备像素比上限为 1.8，动画使用 `requestAnimationFrame`，没有单独的帧率上限。页面隐藏、用户暂停或启用减少动态效果时，不调度动画帧；浏览器支持 IntersectionObserver 时，背景离屏也会暂停。减少动态效果模式绘制静态图并隐藏暂停按钮。WebGL 或 JavaScript 不可用时，介绍文字和入口链接仍可使用。`home-wave-browser.mjs` 作为 `test:browser` 的一部分检查渲染和生命周期行为。来源与许可见[共享封面说明](copper-cover.md)（英文）。这些检查不代表实际设备功耗测量。
 
 - `/en/`、`/zh/`：个人介绍、公开成果、精选项目和最新文章
-- `/{locale}/projects/`：市场风格与 PB/ROE 研究面板，后附项目链接
+- `/{locale}/projects/`：精选研究、市场风格与 PB/ROE 研究面板，后附项目链接。`/{locale}/projects/#featured-research` 是稳定直链
 - `/{locale}/about/`：关注方向、工作方式和 GitHub 入口
 - `/{locale}/blog/`：文章列表和对应语言正文
 - `/{locale}/notes/investment-perspective/`：保留的投资观点
