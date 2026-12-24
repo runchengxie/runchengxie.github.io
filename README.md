@@ -22,3 +22,5 @@ Open the local address shown in the terminal, usually `http://localhost:4321`. P
 The [development guide](docs/development.md) explains setup, configuration, checks and how to add an article. See [language maintenance](docs/i18n.md) when changing English or Chinese text.
 
 Research panels display results published by separate research projects. Their sample limits and source links remain visible on the site. The [research showcase guide](docs/research-showcase.md) explains how those results are loaded.
+
+[Research portfolio backlog](docs/todo.md)
