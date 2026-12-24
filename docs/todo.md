@@ -1,0 +1,19 @@
+# Research portfolio backlog
+
+[简体中文](todo.zh-CN.md) · [Home](../README.md) · [Existing research panels](research-showcase.md)
+
+Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.github.io/quant-alternative-data/) is separate. Check final PDF links next. The map remains an [offline prototype](../experiments/supplier-map/README.md) pending mobile measurements.
+
+## First release · A short path from a PDF to evidence
+
+- [x] Give the existing projects page a stable, bilingual entry point for selected work. Check direct visits and language switches on mobile and desktop.
+- [x] Lead with one question, a bounded finding, personal contribution and a link to the relevant report or reproducible example. Keep team work distinct. Make the main claim readable without animation or a repository tour.
+- [x] Curate four examples. Use Quant Market Research for a benchmark and its limitations, Quant Platform for an order-to-cash reconciliation, Quant Intel Pages for a dated report with sources, and Global Market Research for an offline cross-market experiment. Check public access, sample dates, update status and limitations for each. Keep private inputs out.
+- [x] Link to the two reports and comparison. Keep calculations in the research repository.
+
+## Optional visual experiment
+
+- [x] Prototype a two-dimensional supplier map with a keyboard-accessible relationship list. Show the source and validity period on selection.
+- [ ] Verify light and dark themes, reduced motion, disabled WebGL, touch and print. Measure mobile loading against the current page. Run `pnpm test` and `pnpm run test:browser` for site changes. Keep the simpler version if the experiment slows reading or hides evidence.
+
+- [ ] Before embedding results, check the public version, period, unknowns and source fallback. Test lazy-loaded 3D only if it speeds up tracing a relationship.
