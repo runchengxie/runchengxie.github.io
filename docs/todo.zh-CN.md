@@ -13,6 +13,8 @@
 
 ## 可选的可视化试验
 
+个人主页沿用现有的 WebGL 波浪背景。以后如果把关系图嵌入首页，不要再启动第二套动画循环。独立的[产业图谱](https://runchengxie.github.io/quant-alternative-data/industry.html#zh)运行在研究项目的网站上。
+
 - [x] 先做二维供应商关系图和支持键盘操作的关系列表。选中关系时显示来源和有效期。
 - [x] 检查明暗主题、减少动态效果、禁用 WebGL、触屏和打印效果。对比当前页面的移动端加载速度。改站时运行 `pnpm test` 和 `pnpm run test:browser`。如果试验拖慢阅读或遮挡证据，保留简单版本。
 
