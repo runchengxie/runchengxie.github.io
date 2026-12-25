@@ -23,4 +23,4 @@ pnpm dev
 
 研究面板展示独立研究项目已经发布的结果，页面会保留样本限制和来源链接。[研究展示说明](docs/research-showcase.md)（英文）解释这些结果如何加载。
 
-[研究作品集待办](docs/todo.zh-CN.md)
+[研究作品集进度](docs/todo.zh-CN.md)

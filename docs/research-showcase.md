@@ -1,6 +1,16 @@
 # Research-led project showcase
 
-The projects page leads with two views of published research: **18-year A-share market style analysis** and PB/ROE ranking comparisons. It retains code/documentation links below the research. This revision replaces the earlier low-turnover preview; it does not rerun or revalidate the historical study.
+## Featured research
+
+`/en/projects/#featured-research` and `/zh/projects/#featured-research` are public direct links: keep the `featured-research` ID stable. The section is static HTML above the asynchronous panels, so it works without JavaScript and its position does not depend on external data. Links live in `src/data/featured-research.ts` and copy under `featured.*` in both catalogs.
+
+The first and last cases span the grid. Each case has one question, then answer, sample and limitation. Every case also links to a commit-pinned file or a content-addressed release; the [evidence record](featured-research-evidence.md) maps claims to those sources and tracks unconfirmed roles.
+
+Figures were checked against the linked public pages on 2026-12-24. They are fixed editorial excerpts with stated dates. Recheck both language sources before changing a figure. State scope and limitations, and keep synthetic examples separate from historical results.
+
+## Research panels
+
+Below the featured section, the projects page shows two views of published research: **18-year A-share market style analysis** and PB/ROE ranking comparisons. It retains code/documentation links below the research. This revision replaces the earlier low-turnover preview; it does not rerun or revalidate the historical study.
 
 ## Market style source contract
 

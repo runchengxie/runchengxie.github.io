@@ -36,7 +36,7 @@ The homepage uses `home-editorial.css` for its quieter layout: a single hero act
 The homepage uses the locally vendored Enrichr WebGL particle wave, adapted by `src/lib/home-wave.ts` and rendered through `WaveBackground.astro`. It contains no market data or external runtime dependency. The adapter supplies warm light/dark palettes and localized labels, and stores explicit pause in `home-wave-paused`. The renderer caps DPR at 1.8 and uses `requestAnimationFrame` without a separate FPS cap. Hidden, paused and reduced-motion pages do not schedule animation frames; IntersectionObserver also suspends offscreen animation when available. Reduced motion draws a still image and hides the pause control. Missing WebGL or JavaScript leaves the introduction and entry link usable. `home-wave-browser.mjs` checks rendering and lifecycle behavior as part of `test:browser`. See [the shared cover and source notices](copper-cover.md). These checks do not measure device power consumption.
 
 - `/en/` and `/zh/`: introduction, public outputs, selected projects and recent writing
-- `/{locale}/projects/`: market-style and PB/ROE research panels followed by project links
+- `/{locale}/projects/`: featured research, market-style and PB/ROE research panels, then project links. `/{locale}/projects/#featured-research` is the stable direct link
 - `/{locale}/about/`: interests, working approach and GitHub links
 - `/{locale}/blog/`: article list and localized article bodies
 - `/{locale}/notes/investment-perspective/`: the preserved investment perspective

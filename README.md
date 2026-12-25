@@ -23,4 +23,4 @@ The [development guide](docs/development.md) explains setup, configuration, chec
 
 Research panels display results published by separate research projects. Their sample limits and source links remain visible on the site. The [research showcase guide](docs/research-showcase.md) explains how those results are loaded.
 
-[Research portfolio backlog](docs/todo.md)
+[Research portfolio progress](docs/todo.md)

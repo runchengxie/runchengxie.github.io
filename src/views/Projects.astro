@@ -3,8 +3,10 @@ import { t, type Locale } from "../i18n";
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FeaturedResearch from "../components/FeaturedResearch.astro";
 import ResearchShowcase from "../components/ResearchShowcase.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import { featuredResearchId } from "../data/featured-research";
 import { projects, projectGroups } from "../data/projects";
 ---
 <BaseLayout locale={locale} title={t(locale, "nav.projects")} description={t(locale, "projects.description")}>
@@ -13,7 +15,8 @@ import { projects, projectGroups } from "../data/projects";
     <h1>{t(locale, "projects.headingFirst")}<br />{t(locale, "projects.headingSecond")}</h1>
     <p>{t(locale, "projects.intro")}</p>
   </header>
-  <nav class="project-navigation" aria-label={t(locale, "projects.categories")}><a href="#research-showcase">{t(locale,"research.section")}</a>{projectGroups.map((group, i) => <a href={`#group-${i}`}>{t(locale, `group.${group}`)}</a>)}</nav>
+  <nav class="project-navigation" aria-label={t(locale, "projects.categories")}><a href={`#${featuredResearchId}`}>{t(locale, "featured.section")}</a><a href="#research-showcase">{t(locale,"research.section")}</a>{projectGroups.map((group, i) => <a href={`#group-${i}`}>{t(locale, `group.${group}`)}</a>)}</nav>
+  <FeaturedResearch locale={locale} />
   <ResearchShowcase locale={locale} />
   <details class="project-map"><summary>{t(locale, "projects.map")}</summary>
     <ol>
