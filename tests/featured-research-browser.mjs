@@ -16,6 +16,9 @@ export async function verifyFeaturedResearch({browser,origin}) {
       await page.goto(`${origin}/${from}/projects/?from=pdf${hash}`);
       await inView(page);
       const atlas = page.locator('[aria-labelledby="rd-study"]');
+      const drawing=atlas.locator('img.actuator');
+      await drawing.evaluate(img=>img.decode());
+      assert.ok(await drawing.evaluate(img=>img.naturalWidth>0 && img.width<=img.parentElement.clientWidth));
       assert.equal(await atlas.locator('a').first().getAttribute('href'),
         'https://runchengxie.com/quant-alternative-data/projects.html?project=actuator' + (from === 'zh' ? '#zh' : ''));
       assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);

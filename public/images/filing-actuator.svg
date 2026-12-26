@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="124" viewBox="0 0 416 124">
+  <title>Linear motion · schematic illustration</title>
+  <defs>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+      <path d="M0 0V3" stroke="#272624" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="thread" width="5" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(9)">
+      <path d="M.7 0V24 M2 0V24" stroke="#272624" stroke-width=".65"/>
+    </pattern>
+    <g id="cap" stroke-width="1">
+      <ellipse rx="13" ry="28" fill="#faf9f5"/>
+      <ellipse rx="10.8" ry="25"/>
+      <ellipse rx="7.5" ry="18.5" fill="url(#shade)"/>
+      <path d="M-6-17l1-1m-1 2 1-1M-7 14l1-1m-1 3 1-1M4-20l1-1M5-19l1-1M5 17l1-1m-1 3 1-1" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#272624" transform="rotate(-8 208 62)" stroke-linejoin="round">
+    <g stroke-width=".65" opacity=".74">
+      <path d="M107-27v63m220-65v70m-221-57h221" transform="translate(0 39)"/>
+      <path d="M111 8l-9 9m230-9-9 9M42 72v34m134-25v30M37 103h145m-143-4 7 8m127-8 7 8"/>
+      <path d="M14 62H406" stroke-dasharray="18 4 3 4"/>
+    </g>
+    <g transform="translate(0 62)" stroke-width="1.25">
+      <path fill="#faf9f5" d="M44-26a11 26 0 0 0 0 52h112v-52z"/>
+      <path fill="url(#shade)" d="M36-5c1 17 3 26 10 26h96v5H44c-8 0-11-17-11-28z"/>
+      <path d="M34-13h114M35 11h109M41 18h101M41 21h105M48-23h102M37-18h108M33 4h126" stroke-width=".75"/>
+      <path d="M53-26a11 26 0 0 0 0 52M57-26a11 26 0 0 0 0 52m69-52a11 26 0 0 0 0 52m4-52a11 26 0 0 0 0 52"/>
+      <path d="M66-15v-13l5-9h23l4 5v18" fill="#faf9f5"/>
+      <path d="M66-27h26l6-5m-6 5v12M69-23h18m-18 3h18m-18 3h18" stroke-width=".8"/>
+      <rect x="72" y="-9" width="29" height="10" fill="url(#thread)"/>
+      <path fill="#faf9f5" d="M136-28a13 28 0 0 0 0 56h26v-56z"/>
+      <path d="M124 6h32v20h-22c-6-1-9-10-10-20" fill="url(#shade)" stroke="none"/>
+      <path d="M125-10h35m-37 15h38m-32 16h24M130-21h26" stroke-width=".7"/>
+      <use href="#cap" x="162"/>
+      <path d="M159-15a6 15 0 0 0 0 30h126v-30z" fill="#faf9f5"/>
+      <path d="M155-11h125m-127 14h127m-125 8h129m-128 2h129" stroke-width=".8"/>
+      <path fill="url(#shade)" d="M153 4h121v7H155z" stroke="none"/>
+      <path d="M174-15a6 15 0 0 0 0 30m4-30a6 15 0 0 0 0 30m85-30a6 15 0 0 0 0 30m4-30a6 15 0 0 0 0 30"/>
+      <path d="M186-8h65l-5 15h-64z" fill="url(#thread)"/>
+      <path d="M282-17a7 17 0 0 0 0 34h10v-34z" fill="url(#shade)"/>
+      <ellipse cx="292" rx="7" ry="17" fill="#faf9f5"/>
+      <ellipse cx="292" rx="5" ry="12.5"/>
+      <path d="M292-8a4 8 0 0 0 0 16h62V-8z" fill="#faf9f5"/>
+      <path d="M288-5h56m-55 7h61m-61 3h61m-58 1.5h58" stroke-width=".7"/>
+      <path d="M332-9a4 9 0 0 0 0 18h15V-9z" fill="url(#thread)"/>
+      <path d="M347-9l16-5h12a9 14 0 0 1 0 28h-12l-16-5z" fill="url(#shade)"/>
+      <path d="M347-9l16-5a10 14 0 0 1 0 28l-16-5z" fill="#faf9f5"/>
+      <ellipse cx="363" rx="6.5" ry="9.5"/>
+      <ellipse cx="364.5" rx="4.5" ry="8" fill="url(#shade)"/>
+    </g>
+  </g>
+</svg>

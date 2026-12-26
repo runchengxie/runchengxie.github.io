@@ -748,6 +748,10 @@ main {
 .filing-study h3 + p { margin: .8rem 0; line-height: 1.8; }
 .filing-study .research-links a { color: var(--accent); }
 .filing-study figure { margin: 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .89rem; }
+.filing-study figure .actuator { margin: .6rem 0 0; }
+@media (max-width: 55.99rem) {
+  .filing-study figure { --drawing-width: min(13rem, 65%); }
+}
 .filing-study figcaption { font-weight: 650; }
 .filing-study ol { margin: .6rem 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
 .filing-study li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding-block: .4rem; }

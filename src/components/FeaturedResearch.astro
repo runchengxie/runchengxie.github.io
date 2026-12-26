@@ -1,4 +1,5 @@
 ---
+import Actuator from "./Actuator.astro";
 import { featuredResearch, featuredResearchId } from "../data/featured-research";
 import { t, type Locale } from "../i18n";
 interface Props { locale: Locale; }
@@ -27,6 +28,7 @@ const filings = [
     </div>
     <figure>
       <figcaption>{t(locale, "rd.caption")}</figcaption>
+      <Actuator />
       <ol>
         <li><span>2024</span> {t(locale, "rd.development")}</li>
         <li><span>2025</span> {t(locale, "rd.validation")}</li>

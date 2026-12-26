@@ -78,15 +78,15 @@ test('both entrances open the localized Buffett tables and sources', () => {
   }
 });
 
-test('ordered research links include the localized exit replay', ()=>{
+test('ordered research links include the localized execution comparison', ()=>{
   for(const locale of ['en','zh']){
     const page=html(locale);
     assert.deepEqual([...page.matchAll(/data-study-name="([^"]+)"/g)].map(m=>m[1]), [
-      'a-study-in-small-caps','quant-market-research','quant-factor-observatory',
-      'quant-intel-pages','quant-backtest-engine','buffett-research'
+      'a-study-in-small-caps','quant-backtest-engine','quant-market-research',
+      'quant-factor-observatory','quant-intel-pages','buffett-research'
     ]);
     assert.doesNotMatch(page,/plate-frame/);
-    assert.ok(page.includes('quant-backtest-engine/lab/'+(locale==='zh'?'zh-CN/':'')+'paths/#exit-lab'));
+    assert.ok(page.includes('href="https://runchengxie.com/quant-backtest-engine/'+(locale==='zh'?'index.zh-CN/':'')+'"'));
     assert.ok(page.includes("a-study-in-small-caps/investigations/"+(locale==="zh"?"?lang=zh-CN":"")+"#book-feature"));
     assert.ok(page.includes(locale==='zh'?'卖单放大十倍':'How hard is it'));
   }
@@ -100,6 +100,11 @@ test('featured research keeps one stable anchor and localized public sources', (
   for (const locale of ['en', 'zh']) {
     const page = html(`${locale}/projects`);
     assert.ok(html(locale).includes(`href="/${locale}/projects/#featured-research"`));
+    const home = html(locale);
+    for (const doc of [home, page]) {
+      assert.equal(doc.split('src="/images/filing-actuator.svg"').length, 2);
+    }
+    assert.ok(home.indexOf('class="home-focus"') < home.indexOf('src="/images/filing-actuator.svg"'));
     assert.equal(page.match(/id="featured-research"/g)?.length, 1);
     assert.ok(page.includes('href="#featured-research"'));
     const section = page.match(/<section[^>]+aria-labelledby="featured-research"[\s\S]*?<\/section>/)[0];
