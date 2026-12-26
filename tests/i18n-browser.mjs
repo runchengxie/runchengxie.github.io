@@ -96,7 +96,7 @@ try {
       await page.goto(href);
       assert.equal(await page.locator('.translation-notice').count(),0);
       assert((await page.locator('.prose').innerText()).length > 300);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), href.replace(origin,'https://runchengxie.github.io'));
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), href.replace(origin,'https://runchengxie.com'));
     }
   }
   await verifyResearchShowcase({page,context,origin});

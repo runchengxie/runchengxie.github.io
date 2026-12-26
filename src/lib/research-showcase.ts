@@ -1,6 +1,6 @@
 export const researchSources = {
-  market: "https://runchengxie.github.io/quant-market-research/data/style-factors/reader.json",
-  factor: "https://runchengxie.github.io/quant-factor-observatory/data/research-studies.json",
+  market: "https://runchengxie.com/quant-market-research/data/style-factors/reader.json",
+  factor: "https://runchengxie.com/quant-factor-observatory/data/research-studies.json",
 } as const;
 export const styleIds = ["size", "value", "momentum", "quality", "earnings_yield", "lowvol", "growth", "leverage", "beta", "liquidity", "liquidity_flow", "chip_concentration", "institution_holding", "fund_breadth", "fund_breadth_change", "fund_ownership", "fund_ownership_change", "dividend_yield", "ps_value"] as const;
 export type StyleId = typeof styleIds[number];

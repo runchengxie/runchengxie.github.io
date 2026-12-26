@@ -1,6 +1,6 @@
 # Richard 的个人网站
 
-[English](README.md) · [打开网站](https://runchengxie.github.io/zh/)
+[English](README.md) · [打开网站](https://runchengxie.com/zh/)
 
 这里收录我的投资文章，以及为市场研究开发的工具。你可以浏览项目、阅读文章，也可以沿着链接查看对应研究。
 

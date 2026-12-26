@@ -1,6 +1,6 @@
 # Richard's website
 
-[简体中文](README.zh-CN.md) · [Open the website](https://runchengxie.github.io/en/)
+[简体中文](README.zh-CN.md) · [Open the website](https://runchengxie.com/en/)
 
 This is my home for investment writing and the tools I build for market research. You can browse projects, read articles, and follow links to the underlying research.
 
