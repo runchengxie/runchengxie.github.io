@@ -165,7 +165,11 @@ function isCurrent(href: string): boolean {
     <footer class="site-footer">
       <div class="shell site-footer__inner">
         <p>© {new Date().getFullYear()} {SITE.author}</p>
-        <div class="footer-links"><a href="https://github.com/runchengxie">GitHub</a><a href={localizedPath(locale, "/rss.xml")}>RSS</a></div>
+        <div class="footer-links">
+          <a href="mailto:richard@runchengxie.com">richard@runchengxie.com</a>
+          <a href="https://github.com/runchengxie">GitHub</a>
+          <a href={localizedPath(locale, "/rss.xml")}>RSS</a>
+        </div>
       </div>
     <p class="wave-credit"><a href="https://enrichr.dev/">{t(locale, "home.waveCredit")}</a></p></footer>
   </body>

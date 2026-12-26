@@ -9,7 +9,7 @@ export interface FeaturedResearch {
 }
 
 const github = "https://github.com/runchengxie";
-const site = "https://runchengxie.github.io";
+const site = "https://runchengxie.com";
 const etf = `${site}/quant-market-research/research/asset-implementation/`;
 const ledger = `${site}/quant-platform/migration/matched-ledger-comparison`;
 const reports = `${site}/quant-intel-pages`;

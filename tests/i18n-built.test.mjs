@@ -18,7 +18,8 @@ test('both locales publish complete main pages with matching alternate links', (
   for (const locale of ['en','zh']) for(const route of ['', 'projects','about','blog','buffett','notes/investment-perspective']) {
     const page = html(`${locale}${route ? `/${route}` : ''}`);
     assert.match(page, new RegExp(`<html[^>]+lang="${locale === 'zh' ? 'zh-CN' : 'en'}"`));
-    for(const target of ['en','zh']) assert.ok(page.includes(`https://runchengxie.github.io/${target}/${route ? `${route}/` : ''}`));
+    for(const target of ['en','zh']) assert.ok(page.includes(`https://runchengxie.com/${target}/${route ? `${route}/` : ''}`));
+    assert.ok(page.includes('href="mailto:richard@runchengxie.com"'));
     assert.ok(page.includes('hreflang="x-default"'));
   }
 });

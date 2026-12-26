@@ -4,7 +4,7 @@ import process from "node:process";
 
 const projectRoot = process.cwd();
 const outputDirectory = path.join(projectRoot, "dist");
-const siteOrigin = "https://runchengxie.github.io";
+const siteOrigin = "https://runchengxie.com";
 const linkPattern = /(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const skippedProtocols = /^(?:data|javascript|mailto|tel):/i;
 // Independently deployed GitHub Pages sites, not routes built by this repository.

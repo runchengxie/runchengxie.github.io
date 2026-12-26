@@ -2,7 +2,7 @@
 
 [简体中文](todo.zh-CN.md) · [Home](../README.md) · [Existing research panels](research-showcase.md)
 
-Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.github.io/quant-alternative-data/) is separate. Verified the featured link on PDF page two. The map remains an [offline prototype](../experiments/supplier-map/README.md) with mobile simulation results.
+Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.com/quant-alternative-data/) is separate. Verified the featured link on PDF page two. The map remains an [offline prototype](../experiments/supplier-map/README.md) with mobile simulation results.
 
 ## First release · A short path from a PDF to evidence
 
@@ -13,7 +13,7 @@ Updated 2026-12-24. The four cases are live with [sources and roles](featured-re
 
 ## Optional visual experiment
 
-Keep the existing WebGL wave on the personal homepage. If we embed a relationship map there, do not start a second animation loop. The standalone [industry map](https://runchengxie.github.io/quant-alternative-data/industry.html#en) runs on the research site.
+Keep the existing WebGL wave on the personal homepage. If we embed a relationship map there, do not start a second animation loop. The standalone [industry map](https://runchengxie.com/quant-alternative-data/industry.html#en) runs on the research site.
 
 - [x] Prototype a two-dimensional supplier map with a keyboard-accessible relationship list. Show the source and validity period on selection.
 - [x] Verify light and dark themes, reduced motion, disabled WebGL, touch and print. Measure mobile loading against the current page. Run `pnpm test` and `pnpm run test:browser` for site changes. Keep the simpler version if the experiment slows reading or hides evidence.
