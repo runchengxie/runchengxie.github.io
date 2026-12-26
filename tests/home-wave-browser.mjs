@@ -3,6 +3,9 @@ export async function verifyHomeWave({browser,origin}) {
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`${origin}/en/`);
+ const heading=page.locator('#intro-heading');
+ assert.match(await heading.evaluate(el=>getComputedStyle(el).fontFamily), /Noto Serif CJK SC/);
+ assert.equal(await heading.locator('.ef-pwave__t2').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
  const cover=await page.locator('#home-intro').boundingBox();
  assert(Math.abs(cover.x)<1&&Math.abs(cover.width-1440)<1);
  assert(Math.abs(cover.y+cover.height-900)<2);
@@ -23,7 +26,8 @@ export async function verifyHomeWave({browser,origin}) {
  const reduced=await state();await page.waitForTimeout(150);assert.equal((await state()).time,reduced.time);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto(`${origin}/zh/`);assert.equal(await page.locator('.cover-enter').innerText(),'开始阅读 ↓');
- for(const width of [375,1440]){await page.setViewportSize({width,height:900});assert(await page.locator('.cover-enter').isVisible());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ assert.equal(await heading.locator('.ef-pwave__t2').evaluate(el=>getComputedStyle(el).fontStyle),'normal');
+ for(const width of [320,375,1440]){await page.setViewportSize({width,height:900});assert(await page.locator('.cover-enter').isVisible());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  assert.deepEqual(errors,[]);await context.close();
  for(const noJS of [false,true]){
   const fallback=await browser.newContext({javaScriptEnabled:!noJS});

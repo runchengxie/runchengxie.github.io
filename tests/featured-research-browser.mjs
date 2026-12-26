@@ -15,16 +15,20 @@ export async function verifyFeaturedResearch({browser,origin}) {
       await page.goto('about:blank');
       await page.goto(`${origin}/${from}/projects/?from=pdf${hash}`);
       await inView(page);
-      assert.equal(await page.locator('[aria-labelledby="rd-study"] a').getAttribute('href'),
-        'https://runchengxie.com/quant-alternative-data/' + (from === 'zh' ? '#zh' : ''));
+      const atlas = page.locator('[aria-labelledby="rd-study"]');
+      const drawing=atlas.locator('img.actuator');
+      await drawing.evaluate(img=>img.decode());
+      assert.ok(await drawing.evaluate(img=>img.naturalWidth>0 && img.width<=img.parentElement.clientWidth));
+      assert.equal(await atlas.locator('a').first().getAttribute('href'),
+        'https://runchengxie.com/quant-alternative-data/projects.html?project=actuator' + (from === 'zh' ? '#zh' : ''));
       assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
       const section=page.locator('.featured-research');
-      assert.equal(await section.locator('article').count(),4);
+      assert.equal(await section.locator('article').count(),5);
       const lead=await section.evaluate(node=>{
         const top=node.querySelector('h2').getBoundingClientRect().top;
-        return [...node.querySelectorAll('article:first-child :is(h3, dd)')].map(part=>part.getBoundingClientRect().bottom-top);
+        return [...node.querySelectorAll('.filing-study :is(h3, figure, .research-links)')].map(part=>part.getBoundingClientRect().bottom-top);
       });
-      assert.equal(lead.length,4);
+      assert.equal(lead.length,3);
       assert(Math.max(...lead)<=800,`${from} ${width} lead case does not fit one screen: ${lead}`);
       assert.equal(await section.evaluate(node=>getComputedStyle(node).opacity),'1');
       const active=await section.evaluate(node=>node.getAnimations({subtree:true}).map(a=>({
@@ -34,7 +38,7 @@ export async function verifyFeaturedResearch({browser,origin}) {
       assert.deepEqual(active,[],`${from} ${width} ${colorScheme} ${reducedMotion}: ${JSON.stringify(active)}`);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${from} ${width} overflows`);
       await page.keyboard.press('Tab');
-      assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-featured]')?.dataset.featured),'etf');
+      assert(await atlas.locator('a').first().evaluate(a=>a===document.activeElement));
       const language=page.locator(`[data-locale="${to}"]`);
       await language.focus();
       await page.keyboard.press('Enter');
@@ -58,6 +62,7 @@ export async function verifyFeaturedResearch({browser,origin}) {
     await page.goto(`${origin}/${locale}/projects/${hash}`);
     assert(await page.locator(hash).isVisible());
     assert.equal(await page.locator('.featured-finding:visible').count(),4);
+    assert.equal(await page.locator('.filing-study a:visible').count(),4);
   }
   await context.close();
 }

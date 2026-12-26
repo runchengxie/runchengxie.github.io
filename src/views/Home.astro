@@ -6,6 +6,7 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 import PostList from "../components/PostList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import Actuator from "../components/Actuator.astro";
 import WaveBackground from "../components/WaveBackground.astro";
 import { projects, researchEntrances, projectText } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -14,7 +15,7 @@ function entrance(project: typeof projects[number]) {
   const site = project.website!;
   if (site.startsWith("/")) return localizedPath(locale, site);
   if (project.name === "a-study-in-small-caps") return site + "investigations/" + (locale === "zh" ? "?lang=zh-CN" : "") + "#book-feature";
-  if (project.name === "quant-backtest-engine") return site + (locale === "zh" ? "lab/zh-CN/paths/" : "lab/paths/") + "#exit-lab";
+  if (project.name === "quant-backtest-engine") return site + (locale === "zh" ? "index.zh-CN/" : "");
   if (project.name === "quant-market-research") return site + (locale === "zh" ? "?lang=zh-CN" : "?lang=en-US");
   return site;
 }
@@ -42,7 +43,14 @@ const featuredProjects = projects.filter((project) => project.featured);
     <WaveBackground locale={locale} />
   </section>
   <section class="portfolio-section" aria-labelledby="research-heading">
-    <p class="home-focus"><span>{t(locale, "home.focus")}</span>{t(locale, "home.focusSummary")}</p>
+    <p class="home-focus">
+      <span>{t(locale, "home.focus")}</span>
+      {t(locale, "home.focusSummary")}
+      <a class="filing-entry" href={localizedPath(locale, "/projects/#featured-research")}>
+        <Actuator />
+        {t(locale, "home.filingStudy")} →
+      </a>
+    </p>
     <div class="section-heading"><h2 id="research-heading">{t(locale, "home.public")}</h2><a href={localizedPath(locale, "/projects/")}>{t(locale, "home.allProjects")} →</a></div>
     <ol class="reading-index">
       {researchEntrances.map((project,index) => <li data-study-name={project.name}>

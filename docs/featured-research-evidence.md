@@ -18,3 +18,13 @@ The website keeps at most five report dates, so the dated report page can disapp
 The author confirmed on 2026-12-24 that the ETF comparison, ledger check, dated report and momentum study reproduce only the parts of the work he handled. His employer authorized this disclosure with sensitive details removed. This statement covers the examples shown here and leaves the wider teams’ roles unspecified.
 
 作者于 2026 年 12 月 24 日确认，ETF 对照、账本核对、当日晚报和动量规则四例只复现本人负责的部分，已获雇主授权并完成脱敏。该说明仅适用于这里展示的内容，不涉及原项目的团队分工。
+
+## Independent filing study / 独立年报研究
+
+The independent example precedes the four work cases. The 2024 Inovance report (p. 34, item 64) and the 2025 report (p. 35, item 57) match on objectives despite a title change. The second report records validation. Neither establishes customer acceptance or volume shipments. [Fixed comparison](https://github.com/runchengxie/quant-alternative-data/blob/045a9a66a2e16f4d051f1805d7b03c555bc48bd0/docs/pilot.md) · [Open the matched project](https://runchengxie.com/quant-alternative-data/projects.html?project=actuator).
+
+独立研究列在四个工作案例之前。汇川技术 2024 年报第 34 页第 64 项和 2025 年报第 35 页第 57 项的名称有变化，研发目标一致。后一期披露了验证进展。两份报告均不足以证明客户验收或批量交付。[固定版本](https://github.com/runchengxie/quant-alternative-data/blob/045a9a66a2e16f4d051f1805d7b03c555bc48bd0/docs/pilot.zh-CN.md) · [项目对照](https://runchengxie.com/quant-alternative-data/projects.html?project=actuator#zh)。
+
+The actuator illustration comes from [Filing Atlas, revision 045a9a6](https://github.com/runchengxie/quant-alternative-data/blob/045a9a66a2e16f4d051f1805d7b03c555bc48bd0/docs/actuator.svg). It illustrates the product category. The filings supply the evidence of project status.
+
+线性执行器示意图沿用 Filing Atlas 的线稿。项目进度以年报披露为准。

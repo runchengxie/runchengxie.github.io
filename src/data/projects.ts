@@ -33,10 +33,10 @@ export const projects: Project[] = [
 // The reading order is independent of the project catalogue.
 export const researchEntrances = [
   "a-study-in-small-caps",
+  "quant-backtest-engine",
   "quant-market-research",
   "quant-factor-observatory",
   "quant-intel-pages",
-  "quant-backtest-engine",
   "buffett-research",
 ].map(name => {
   const project = projects.find(p => p.name === name);

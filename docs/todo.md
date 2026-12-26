@@ -2,7 +2,7 @@
 
 [简体中文](todo.zh-CN.md) · [Home](../README.md) · [Existing research panels](research-showcase.md)
 
-Updated 2026-12-24. The four cases are live with [sources and roles](featured-research-evidence.md). The [R&D comparison](https://runchengxie.com/quant-alternative-data/) is separate. Verified the featured link on PDF page two. The map remains an [offline prototype](../experiments/supplier-map/README.md) with mobile simulation results.
+Updated 2026-12-26. [Filing Atlas](https://runchengxie.com/quant-alternative-data/projects.html?project=actuator) opens the [featured section](https://runchengxie.com/en/projects/#featured-research), followed by four work examples. See [sources and roles](featured-research-evidence.md). The map remains an [offline prototype](../experiments/supplier-map/README.md) with mobile simulation results.
 
 ## First release · A short path from a PDF to evidence
 
