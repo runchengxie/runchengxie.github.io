@@ -50,6 +50,7 @@ export default {
   "theme.toggle": "切换颜色模式",
   "theme.light": "切换到浅色模式",
   "theme.dark": "切换到深色模式",
+  "home.latestArticle": "最新文章",
   "home.headingFirst": "市场研究笔记，",
   "home.headingSecond": "工具与实践。",
   "home.intro": "我是 Richard，开发市场研究工具，也记录投资判断背后的证据与思考。",

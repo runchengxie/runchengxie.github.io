@@ -50,6 +50,7 @@ export default {
   "theme.toggle": "Change color theme",
   "theme.light": "Switch to light mode",
   "theme.dark": "Switch to dark mode",
+  "home.latestArticle": "Latest article",
   "home.headingFirst": "Market research notes.",
   "home.headingSecond": "Tools in practice.",
   "home.intro": "I’m Richard. I build tools for market research and write about the evidence behind investment decisions.",

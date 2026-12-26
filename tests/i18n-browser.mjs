@@ -57,6 +57,17 @@ try {
         assert.equal(await page.locator('html').getAttribute('lang'),locale === 'zh' ? 'zh-CN':'en');
         assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
         assert.equal(await page.locator('h1').count(),1);
+        if (!route) {
+          const dateline=page.locator('.dateline');
+          const latest=page.locator('.home-latest .post-list__item').first();
+          assert.equal(await dateline.isVisible(),width>=768);
+          assert.equal(await dateline.locator('time').getAttribute('datetime'),await latest.locator('time').getAttribute('datetime'));
+          assert.equal(await dateline.locator('a').getAttribute('href'),await latest.locator('h2 a').getAttribute('href'));
+          const masthead=await page.locator('.site-name').boundingBox();
+          const language=await page.locator('.language-switch').boundingBox();
+          assert(masthead.x+masthead.width<=language.x, `site name overlaps language controls at ${locale} ${width}`);
+          if (width>=768) assert(Math.abs(masthead.x+masthead.width/2-width/2)<2);
+        }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), `${locale} ${width} ${route} overflows`);
         if(locale==='en') assert(!/\p{Script=Han}/u.test(await page.locator('main').innerText()),`Chinese prose on English page ${route}`);
       }

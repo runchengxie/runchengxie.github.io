@@ -106,8 +106,9 @@ function isCurrent(href: string): boolean {
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
-    <header class="site-header">
+    <header class:list={["site-header", { "front-page": Astro.slots.has("dateline") }]}>
       <div class="shell site-header__inner">
+        <slot name="dateline" />
         <a class="site-name" href={localizedPath(locale)} aria-label={t(locale, "nav.homeLabel", {name: SITE.title})}>
           {SITE.title}
         </a>

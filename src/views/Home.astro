@@ -10,7 +10,7 @@ import Actuator from "../components/Actuator.astro";
 import WaveBackground from "../components/WaveBackground.astro";
 import { projects, researchEntrances, projectText } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getLocalizedPosts } from "../lib/posts";
+import { formatShortDate, getLocalizedPosts, getPostHref } from "../lib/posts";
 function entrance(project: typeof projects[number]) {
   const site = project.website!;
   if (site.startsWith("/")) return localizedPath(locale, site);
@@ -23,6 +23,14 @@ const latestPosts = (await getLocalizedPosts(locale)).slice(0, 3);
 const featuredProjects = projects.filter((project) => project.featured);
 ---
 <BaseLayout locale={locale} fullBleed>
+  <div slot="dateline" class="dateline">
+    {latestPosts[0] && <a href={getPostHref(latestPosts[0], locale)}>
+      {t(locale, "home.latestArticle")} ↗
+      <time datetime={latestPosts[0].data.date.toISOString()}>
+        {formatShortDate(latestPosts[0].data.date, locale)}
+      </time>
+    </a>}
+  </div>
   <Fragment slot="head">
   <style is:inline set:html={homeCinema} />
 
