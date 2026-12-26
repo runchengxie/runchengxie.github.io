@@ -3,9 +3,37 @@ import { featuredResearch, featuredResearchId } from "../data/featured-research"
 import { t, type Locale } from "../i18n";
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
+const atlas = "https://runchengxie.com/quant-alternative-data/";
+const lang = locale === "zh" ? "#zh" : "";
+const filings = [
+  { file: "projects.html?project=actuator", label: "rd.link" },
+  { file: "industry.html", label: "rd.industry" },
+  { file: "decade.html", label: "rd.decade" },
+  { file: "vintages.html", label: "rd.vintages" },
+] as const;
 ---
 <section class="portfolio-section featured-research" aria-labelledby={featuredResearchId}>
   <div class="section-heading"><h2 id={featuredResearchId} tabindex="-1">{t(locale, "featured.section")}</h2></div>
+  <article class="filing-study" aria-labelledby="rd-study">
+    <div>
+      <p class="eyebrow">{t(locale, "rd.kicker")}</p>
+      <h3 id="rd-study" tabindex="-1">{t(locale, "rd.title")}</h3>
+      <p>{t(locale, "rd.body")}</p>
+      <div class="research-links">
+        {filings.map(({ file, label }) =>
+          <a href={atlas + file + lang}>{t(locale, label)} ↗</a>
+        )}
+      </div>
+    </div>
+    <figure>
+      <figcaption>{t(locale, "rd.caption")}</figcaption>
+      <ol>
+        <li><span>2024</span> {t(locale, "rd.development")}</li>
+        <li><span>2025</span> {t(locale, "rd.validation")}</li>
+      </ol>
+      <p>{t(locale, "rd.limit")}</p>
+    </figure>
+  </article>
   <p class="section-description">{t(locale, "featured.intro")}</p>
   <div class="research-grid">
     {featuredResearch.map(({ id, project, links }) => <article class="research-panel" data-featured={id} aria-labelledby={`featured-${id}`}>
@@ -18,12 +46,5 @@ const { locale } = Astro.props;
       </dl>
       <div class="research-links">{links.map(({ label, url }) => <a href={url[locale]} aria-describedby={`featured-${id}`}>{t(locale, label)} ↗</a>)}</div>
     </article>)}
-  </div>
-</section>
-<section class="portfolio-section" aria-labelledby="rd-study">
-  <div class="section-heading"><h2 id="rd-study">{t(locale, "rd.title")}</h2></div>
-  <p class="section-description">{t(locale, "rd.body")}</p>
-  <div class="research-links">
-    <a href={`https://runchengxie.com/quant-alternative-data/${locale === "zh" ? "#zh" : ""}`}>{t(locale, "rd.link")} ↗</a>
   </div>
 </section>

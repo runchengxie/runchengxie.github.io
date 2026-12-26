@@ -99,18 +99,29 @@ test('featured research keeps one stable anchor and localized public sources', (
   };
   for (const locale of ['en', 'zh']) {
     const page = html(`${locale}/projects`);
+    assert.ok(html(locale).includes(`href="/${locale}/projects/#featured-research"`));
     assert.equal(page.match(/id="featured-research"/g)?.length, 1);
     assert.ok(page.includes('href="#featured-research"'));
     const section = page.match(/<section[^>]+aria-labelledby="featured-research"[\s\S]*?<\/section>/)[0];
     assert.deepEqual([...section.matchAll(/data-featured="([^"]+)"/g)].map(match => match[1]), ['etf', 'ledger', 'report', 'global']);
     for (const source of sources[locale]) assert.ok(section.includes(source), `${locale} ${source}`);
-    const introduction = section.split('<article')[0];
+    const lead = section.match(/<article class="filing-study"[\s\S]*?<\/article>/)[0];
+    assert.ok(section.indexOf(lead) < section.indexOf('data-featured="etf"'));
+    for (const file of ['projects.html?project=actuator', 'industry.html', 'decade.html', 'vintages.html']) {
+      const target = 'https://runchengxie.com/quant-alternative-data/' + file + (locale === 'zh' ? '#zh' : '');
+      assert.ok(lead.includes('href="' + target + '"'), target);
+    }
+    for (const value of ['2024', '2025', '64', '57', locale === 'zh' ? '客户验收' : 'customer acceptance']) assert.ok(lead.includes(value));
+    const introduction = section.split(lead)[1].split('<article')[0];
     const attribution = locale === 'en'
       ? ['employer’s permission', 'removed sensitive details', 'only the parts I worked on']
       : ['雇主授权', '自己负责', '脱敏'];
-    for (const phrase of attribution) assert.ok(introduction.includes(phrase), phrase);
+    for (const phrase of attribution) {
+      assert.ok(introduction.includes(phrase), phrase);
+      assert.ok(!lead.includes(phrase), phrase);
+    }
     const labels = { en: ['Answer', 'Sample', 'Limitation'], zh: ['答案', '样本', '局限'] }[locale];
-    for (const article of section.match(/<article[\s\S]*?<\/article>/g)) {
+    for (const article of section.match(/<article class="research-panel"[\s\S]*?<\/article>/g)) {
       assert.equal(article.match(/<h3/g)?.length, 1);
       assert.deepEqual([...article.matchAll(/<dt[^>]*>([^<]+)<\/dt>/g)].map(match => match[1]), labels);
       assert.equal(article.match(/github\.com\/runchengxie\/[\w-]+\/(?:blob\/[0-9a-f]{40}\/|releases\/tag\/content-base-[0-9a-f]{64}")/g)?.length, 1);

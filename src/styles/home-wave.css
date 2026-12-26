@@ -1,10 +1,12 @@
-.home-editorial .personal-intro.ef-pwave{display:block;padding:0;height:calc(100svh - var(--home-header-height,4.5rem));min-height:32rem;border-radius:0;--ef-pw-ink:#392d26;--ef-pw-dim:#6f6156;--ef-pw-bg:#f5f2ea;--ef-pw-acc:#955c39;background:radial-gradient(120% 70% at 50% 72%,rgba(167,122,89,.1),transparent 60%),var(--ef-pw-bg)}
-:root[data-theme=dark] .home-editorial .ef-pwave{--ef-pw-ink:#f3eade;--ef-pw-dim:#beac9a;--ef-pw-bg:#211b18;--ef-pw-acc:#edc88a}
+.home-editorial .personal-intro.ef-pwave{display:block;padding:0;height:calc(100svh - var(--home-header-height,4.5rem));min-height:32rem;border-radius:0;--ef-pw-ink:var(--text);--ef-pw-dim:var(--muted);--ef-pw-bg:var(--background);--ef-pw-acc:var(--accent);background:radial-gradient(120% 70% at 50% 72%,rgba(179,120,104,.055),transparent 60%),var(--ef-pw-bg)}
+#intro-heading, .home-editorial .ef-pwave__next {font-family:var(--serif);font-weight:700;letter-spacing:-.045em}
+#intro-heading:lang(en) .ef-pwave__line--accent {font-style:italic;font-weight:400}
+#intro-heading:lang(zh) {line-height:1.17;letter-spacing:-.025em}
 .home-editorial .ef-pwave .personal-intro__copy{position:absolute;width:100%;max-width:90rem;padding:0 1.25rem}
 .home-editorial .ef-pwave h1{font-size:clamp(2rem,6.4vw,6.5rem);line-height:1.1;color:var(--ef-pw-ink);max-width:none}
 .home-editorial .ef-pwave__line--accent{margin-left:10vw}
-.home-editorial .ef-pwave .personal-intro__description{font:inherit;font-size:clamp(.85rem,1.2vw,1rem);line-height:1.8;text-transform:none;letter-spacing:0;margin:2rem auto 0;max-width:38rem;color:var(--ef-pw-dim)}
-.home-editorial .ef-pwave .eyebrow{justify-content:center;color:var(--ef-pw-dim)}
+.home-editorial .ef-pwave .personal-intro__description{font-family:var(--sans);font-size:clamp(.85rem,1.2vw,1rem);line-height:1.8;text-transform:none;letter-spacing:0;margin:2rem auto 0;max-width:38rem;color:var(--ef-pw-dim)}
+.home-editorial .ef-pwave .eyebrow{justify-content:center;color:var(--accent);font-family:var(--sans)}
 .home-editorial .ef-pwave .wave-toggle{position:absolute;right:1.625rem;bottom:1.375rem;border:0;border-radius:0;padding:0;background:transparent;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 .ef-pwave .ef-pwave__hud a,.ef-pwave .ef-pwave__hud button{pointer-events:auto;text-decoration:none;color:inherit}
 .ef-pwave .ef-pwave__bl.cover-enter{display:block}
@@ -16,3 +18,7 @@
 @media print{.ef-pwave__c,.ef-pwave__hud{display:none}.home-editorial .personal-intro.ef-pwave{height:20rem}}
 
 .ef-pwave__c{pointer-events:none}
+
+.home-editorial .ef-pwave__cap {
+  text-shadow: 0 0 4px var(--background), 0 0 8px var(--background);
+}

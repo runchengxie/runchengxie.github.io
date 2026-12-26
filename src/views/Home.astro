@@ -42,7 +42,11 @@ const featuredProjects = projects.filter((project) => project.featured);
     <WaveBackground locale={locale} />
   </section>
   <section class="portfolio-section" aria-labelledby="research-heading">
-    <p class="home-focus"><span>{t(locale, "home.focus")}</span>{t(locale, "home.focusSummary")}</p>
+    <p class="home-focus">
+      <span>{t(locale, "home.focus")}</span>
+      {t(locale, "home.focusSummary")}
+      <a href={localizedPath(locale, "/projects/#featured-research")}>{t(locale, "home.filingStudy")} →</a>
+    </p>
     <div class="section-heading"><h2 id="research-heading">{t(locale, "home.public")}</h2><a href={localizedPath(locale, "/projects/")}>{t(locale, "home.allProjects")} →</a></div>
     <ol class="reading-index">
       {researchEntrances.map((project,index) => <li data-study-name={project.name}>

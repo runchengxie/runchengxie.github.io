@@ -2,7 +2,7 @@
 
 [English](todo.md) · [首页](../README.zh-CN.md) · [现有研究面板](research-showcase.md)
 
-2026-12-24 更新。四例已上线，分工和来源见[核查记录](featured-research-evidence.md)。[研发年报对照](https://runchengxie.com/quant-alternative-data/#zh)单独列出。简历第二页已验证精选作品链接。二维图仍为[离线原型](../experiments/supplier-map/README.zh-CN.md)，已记录移动端模拟结果。
+2026-12-26 更新。[年报对照](https://runchengxie.com/quant-alternative-data/projects.html?project=actuator#zh)列在[精选研究](https://runchengxie.com/zh/projects/#featured-research)首位，后附四个工作案例。分工和来源见[核查记录](featured-research-evidence.md)。二维图仍为[离线原型](../experiments/supplier-map/README.zh-CN.md)，已记录移动端模拟结果。
 
 ## 首版 · 从 PDF 直接查到研究依据
 
