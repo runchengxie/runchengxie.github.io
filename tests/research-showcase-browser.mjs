@@ -48,6 +48,7 @@ export async function verifyResearchShowcase({page,context,origin}) {
   await page.waitForSelector('[data-study="market"][data-state="ready"]');
   await page.waitForSelector('[data-study="factor"][data-state="ready"]');
   const preview=page.locator('[data-study="market"]');
+  assert.match(await preview.locator('.research-bar').first().evaluate(el=>getComputedStyle(el).backgroundImage),/repeating-linear-gradient/);
   assert.equal(await preview.locator('.research-chart-row').count(),6);
   assert.equal(await preview.locator('[data-research-values] tr').count(),12);
   assert.equal(await preview.locator('.research-values').getAttribute('open'),null);
