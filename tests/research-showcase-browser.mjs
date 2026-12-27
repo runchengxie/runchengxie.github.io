@@ -54,6 +54,18 @@ export async function verifyResearchShowcase({page,context,origin}) {
   assert.equal(await preview.locator('.research-values').getAttribute('open'),null);
   assert.match(await preview.locator('[data-research-window]').innerText(),/2021/);
   assert.match(await preview.locator('[data-research-reading]').innerText(),/12/);
+  await page.evaluate(()=>{
+    window.print=()=>{
+      window.dispatchEvent(new Event('beforeprint'));
+      document.body.dataset.printScope=String(document.body.classList.contains('print-research') &&
+        document.querySelector('.research-provenance').open);
+      window.dispatchEvent(new Event('afterprint'));
+    };
+  });
+  await page.locator('[data-print-edition]').click();
+  assert.equal(await page.locator('body').getAttribute('data-print-scope'),'true');
+  assert.equal(await preview.locator('.research-provenance').getAttribute('open'),null);
+  assert.equal(await page.locator('body.print-research').count(),0);
   const first=await preview.boundingBox(),second=await page.locator('[data-study="factor"]').boundingBox();
   assert(second.x>first.x && Math.abs(second.y-first.y)<2,'desktop studies should share a row');
   assert(first.height<1250 && second.height<1250,'collapsed cards should stay compact');

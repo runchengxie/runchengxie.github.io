@@ -235,6 +235,8 @@ export default {
   "research.unavailable": "结果暂时未能载入，或公开数据格式已更新。可通过下方链接阅读完整研究。",
   "research.retry": "重新载入",
   "research.fullStudy": "阅读完整研究",
+  "research.contents": "图表",
+  "research.print": "打印或保存 PDF",
   "research.sourceData": "公开数据",
   "research.sourceDetails": "来源与版本",
   "research.noScript": "启用 JavaScript 后可以切换对照。下方链接可直接打开完整研究和来源。",
