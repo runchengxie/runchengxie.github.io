@@ -22,3 +22,9 @@
 .home-editorial .ef-pwave__cap {
   text-shadow: 0 0 4px var(--background), 0 0 8px var(--background);
 }
+
+.home-editorial .ef-pwave__c {
+  mask-image: linear-gradient(black 74%, transparent);
+}
+.home-editorial .ef-pwave__sec--next { top: 74%; }
+.home-editorial .ef-pwave__next { font-size: clamp(1.6rem, 4vw, 4rem); }

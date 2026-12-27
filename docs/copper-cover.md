@@ -1,6 +1,10 @@
 # Shared wave cover
 
+[简体中文](copper-cover.zh-CN.md)
+
 The personal homepage adapts the Enrichr particle wave from publication revision `57fed8a60a689686dfeafff282de51aa2474c129`. It uses warm light/dark palettes, pointer interaction, a slow lateral wave and scroll-driven text/camera motion. The personal page retains its own introduction and links to Featured projects.
+
+The [Small Caps A5 cover](https://github.com/runchengxie/a-study-in-small-caps/tree/c5b36e5e68ba776e2f768694c240db819d513b4a) supplies the depth shading, expanding pulse and scroll transition. The Astro adapter applies `configs/home-wave.patch` to the pinned renderer in memory. When updating the renderer, review the patch and its source digest together. The animation runs at full speed for six seconds before easing to rest. Moving a pointer or tapping the wave wakes it without intercepting page scrolling.
 
 The renderer and original source/licence notices are vendored locally, so neither site depends on the other at runtime. See `public/third-party-notices/enrichr/`. The footer credits Enrichr. The export's preview licence permits personal/client use; no MIT licence is asserted.
 
