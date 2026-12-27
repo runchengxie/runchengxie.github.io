@@ -235,6 +235,8 @@ export default {
   "research.unavailable": "The results could not be loaded or their format has changed. The full study is still available through the link below.",
   "research.retry": "Load again",
   "research.fullStudy": "Read the full study",
+  "research.contents": "Charts",
+  "research.print": "Print / Save PDF",
   "research.sourceData": "Published data",
   "research.sourceDetails": "Source and version",
   "research.noScript": "The interactive comparisons use JavaScript. Full studies and source links remain available below.",

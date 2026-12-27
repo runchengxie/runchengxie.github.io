@@ -19,6 +19,11 @@ const studies=[
   <p class="research-context-date">{t(locale,"research.contextDate",{date:formatDate(new Date(`${interpretationReviewedAt}T00:00:00Z`),locale)})}</p>
   <p class="sr-only" aria-live="polite" data-research-announcement></p>
   <noscript><p class="research-scope">{t(locale,"research.noScript")}</p></noscript>
+  <div class="edition-tools">
+    <strong>{t(locale,"research.contents")}</strong>
+    {studies.map((study,index)=><a href={`#${study.id}-research-title`}>0{index+1} · {t(locale,study.title)}</a>)}
+    <button hidden data-print-edition type="button">{t(locale,"research.print")}</button>
+  </div>
   <div class="research-grid">
   {studies.map((study,index)=><article class="research-panel" data-study={study.id} data-state="idle" aria-busy="false" aria-labelledby={`${study.id}-research-title`}>
     <div class="research-panel-heading">
@@ -62,4 +67,25 @@ const studies=[
 <script>
   import {initializeResearchShowcase} from "../lib/research-showcase-browser";
   document.querySelectorAll<HTMLElement>("[data-research-showcase]").forEach(initializeResearchShowcase);
+    const expanded = new Set<HTMLDetailsElement>();
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll<HTMLDetailsElement>('.research-provenance,.research-values').forEach(note => {
+        if (!note.open && note.getClientRects().length) {
+          expanded.add(note);
+          note.open = true;
+        }
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      expanded.forEach(note => { note.open = false; });
+      expanded.clear();
+    });
+    const print = document.querySelector<HTMLButtonElement>('[data-print-edition]');
+    if (print) {
+      print.hidden = false;
+      print.onclick = () => {
+        document.body.classList.add('print-research');
+        try { window.print(); } finally { document.body.classList.remove('print-research'); }
+      };
+    }
 </script>
