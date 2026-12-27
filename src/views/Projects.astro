@@ -18,12 +18,24 @@ import { projects, projectGroups } from "../data/projects";
   <nav class="project-navigation" aria-label={t(locale, "projects.categories")}><a href={`#${featuredResearchId}`}>{t(locale, "featured.section")}</a><a href="#research-showcase">{t(locale,"research.section")}</a>{projectGroups.map((group, i) => <a href={`#group-${i}`}>{t(locale, `group.${group}`)}</a>)}</nav>
   <FeaturedResearch locale={locale} />
   <ResearchShowcase locale={locale} />
-  <details class="project-map"><summary>{t(locale, "projects.map")}</summary>
-    <ol>
-      <li><strong>{t(locale, "projects.prepare")}</strong><span>{t(locale, "projects.prepareDetail")}</span></li>
-      <li><strong>{t(locale, "projects.test")}</strong><span>{t(locale, "projects.testDetail")}</span></li>
-      <li><strong>{t(locale, "projects.publish")}</strong><span>{t(locale, "projects.publishDetail")}</span></li>
-    </ol>
+  <details class="project-map" open><summary>{t(locale, "projects.map")}</summary>
+    <div class="connections">
+      {([
+        ["quant-market-data-platform", "projects.prepareDetail", "quant-platform"],
+        ["quant-platform", "projects.testDetail", "quant-backtest-engine"],
+        ["quant-backtest-runtime", "projects.queue", "quant-backtest-engine"],
+        ["quant-intel-platform", "projects.publishDetail", "quant-intel-pages"],
+      ] as const).map(([source, action, target]) => (
+        <div class="connection">
+          <a href={`https://github.com/runchengxie/${source}`}>{source}</a>
+          <span>{t(locale, action)}<b aria-hidden="true"> →</b></span>
+          <a href={`https://github.com/runchengxie/${target}`}>{target}</a>
+        </div>
+      ))}
+    </div>
+    <p>{t(locale, "projects.read")} {["quant-market-research", "a-study-in-small-caps", "quant-alternative-data", "quant-factor-observatory"].map(name => (
+      <a class="study-link" href={`https://github.com/runchengxie/${name}`}>{name}</a>
+    ))}</p>
     <p>{t(locale, "projects.boundary")}</p>
   </details>
   {projectGroups.map((group, i) => <section class="portfolio-section" aria-labelledby={`group-${i}`}>
@@ -32,3 +44,16 @@ import { projects, projectGroups } from "../data/projects";
   </section>)}
   <p class="portfolio-closing">{t(locale, "projects.more")} <a href="https://github.com/runchengxie?tab=repositories">{t(locale, "projects.repositories")} ↗</a></p>
 </BaseLayout>
+
+<style>
+  .connections { margin-top: 1rem; }
+  .connection { display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; gap: 1rem; padding: .8rem 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  .connection span { color: var(--muted); font-size: .91rem; }
+  .connection b { float: right; }
+  .connection a, .study-link { overflow-wrap: anywhere; }
+  .study-link { display: inline-block; margin-inline-end: 1em; max-width: 100%; }
+  @media(max-width: 760px) {
+    .connection { grid-template-columns: minmax(0,1fr); gap: .25rem; }
+    .connection b { float: none; display: inline-block; transform: rotate(90deg); }
+  }
+</style>

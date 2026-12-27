@@ -51,6 +51,11 @@ try {
         const response = await page.goto(`${origin}/${locale}/${route}`);
         assert.equal(response.status(),200);
         if(route==='projects/') {
+          const map = page.locator('.project-map');
+          assert.equal(await map.locator('.connection').count(),4);
+          assert.equal(await map.locator('.connection a[href$="/quant-backtest-engine"]').count(),2);
+          assert.equal(await map.locator('.study-link').count(),4);
+          assert.ok(await map.evaluate(el => el.scrollWidth <= el.clientWidth));
           await page.waitForSelector('[data-study="market"][data-state="ready"]');
           await page.waitForSelector('[data-study="factor"][data-state="ready"]');
         }
