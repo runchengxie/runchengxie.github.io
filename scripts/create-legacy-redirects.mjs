@@ -110,3 +110,39 @@ await copyFile(
 );
 
 console.log(`Created ${redirectCount} legacy redirect pages.`);
+
+// Project Pages paths do not follow repository renames. Keep published links
+// in CVs, article bookmarks and feed readers usable at the account site.
+const manuals = [
+  "editorial-setup", "magazine", "editorial-sources", "daily-pages",
+  "manual-site", "repository-layout",
+];
+const reader = "https://runchengxie.com/research-desk-pages/";
+const manual = "https://runchengxie.com/research-desk/";
+await writeRedirect("ai-editorial/index.html", manual);
+await writeRedirect("ai-editorial/index.zh-CN/index.html", manual + "index.zh-CN/");
+for (const page of manuals) {
+  for (const suffix of ["", ".zh-CN"]) {
+    const url = page + suffix + "/";
+    await writeRedirect("ai-editorial/" + url + "index.html", manual + url);
+  }
+}
+const issues = ["index.html", "zh-CN.html"];
+for (const lang of ["en", "zh-CN"]) {
+  issues.push("weekly." + lang + ".html", "weekly-2026-11-15." + lang + ".html",
+    "export-weekly-2026-11-15." + lang + ".html");
+  for (const day of ["2026-11-17", "2026-11-18", "2026-11-19"]) {
+    const name = day + "." + lang + ".html";
+    issues.push(name, "export-daily-" + name);
+    await writeRedirect("ai-editorial/" + name, reader + name);
+  }
+}
+await writeRedirect("ai-editorial/zh-CN.html", reader + "zh-CN.html");
+for (const issue of issues) {
+  await writeRedirect("ai-editorial-pages/" + issue, reader + issue);
+}
+const feed = reader + "feed.xml";
+for (const old of ["ai-editorial", "ai-editorial-pages"]) {
+  await writeFile(path.join(outputDirectory, old, "feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Research Desk</title><link>${feed}</link><description>Research Desk RSS</description><item><title>New feed · 新订阅地址</title><link>${feed}</link><guid>${feed}</guid><description>${feed}</description></item></channel></rss>\n`);
+}

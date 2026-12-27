@@ -9,6 +9,7 @@ const linkPattern = /(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const skippedProtocols = /^(?:data|javascript|mailto|tel):/i;
 // Independently deployed GitHub Pages sites, not routes built by this repository.
 const projectSitePaths = [
+  "/research-desk/", "/research-desk-pages/",
   "/a-study-in-small-caps/",
   "/quant-alternative-data/", "/quant-backtest-engine/",
   "/quant-market-research/", "/quant-factor-observatory/", "/quant-intel-pages/",
