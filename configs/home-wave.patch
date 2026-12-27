@@ -1,0 +1,83 @@
+--- particle-wave.js
++++ particle-wave.js
+@@ -30,0 +31 @@
++  var coast = 6, age = 3, idle = 3, pulse = [9999,9999], pendingPulse = false;
+@@ -44,0 +46 @@
++    "uniform float uExit;uniform vec3 uPulse;",
+@@ -60,0 +63,3 @@
++    // Damped radial displacement on the particle plane, locked to the initial hit.
++    "{push*=uHover;float w=length(p.xz-uPulse.xy)-uPulse.z*32.0;" +
++          "p.y+=2.5*cos(w*0.54)*exp(-w*w*0.006-1.7*uPulse.z)*(1.0-smoothstep(1.6,2.0,uPulse.z));}",
+@@ -65,0 +71,5 @@
++    // Aerial perspective: retain the valley silhouette while separating the near crest.
++    "float farField=smoothstep(68.0,290.0,-mv.z);" +
++          "size*=(1.18-0.40*farField);" +
++          "vFade*=(1.12-0.70*farField)*(1.0-0.94*uExit);" +
++          "vH+=(2.5-6.0*farField);",
+@@ -68 +78 @@
+-    "vColumn=uHover*ss(0.35,0.0,length(delta))*step(0.86,aRnd);",
++    "vColumn=uHover*ss(0.40,0.0,length(delta))*smoothstep(0.76,0.90,aRnd);",
+@@ -115 +125 @@
+-    ["uHover", "uPointer", "uAspect", "uTime", "uMouse", "uPx", "uView", "uProj", "uDeep", "uMid", "uCrest", "uUp", "uDown"].forEach(function (k) { u[k] = gl.getUniformLocation(prog, k); });
++    ["uPulse", "uExit", "uHover", "uPointer", "uAspect", "uTime", "uMouse", "uPx", "uView", "uProj", "uDeep", "uMid", "uCrest", "uUp", "uDown"].forEach(function (k) { u[k] = gl.getUniformLocation(prog, k); });
+@@ -143,0 +154 @@
++    hit[0] = hit[2] = 9999;
+@@ -154,0 +166,5 @@
++    if (pendingPulse) {
++      pulse[0] = hit[0]; pulse[1] = hit[2]; pendingPulse = false;
++    }
++    gl.uniform3f(u.uPulse, pulse[0], pulse[1], age);
++    gl.uniform1f(u.uExit, opts.dive ? smooth(current / opts.dive, .36, .98) : 0);
+@@ -174 +190 @@
+-    var blur = Math.min(Math.abs(vel) * 2.2, 14);
++    var blur = Math.min(Math.abs(vel), 4);
+@@ -179,0 +196,6 @@
++      if (opts.dive && i === 1) {
++        // Show the next question while it is still in the viewport.
++        var p = current / opts.dive;
++        op = smooth(p, .18, .34) * (1 - smooth(p, .55, .76));
++        scale = .88 + .12 * smooth(p, .18, .44);
++      }
+@@ -201 +223,2 @@
+-    activity *= Math.exp(-dt * 1.25);
++    if (coast > 0) coast -= dt;
++    else activity *= Math.exp(-dt * 1.25);
+@@ -203,5 +226,2 @@
+-    hoverTarget *= Math.exp(-dt * 3);
+-    mouse.x *= Math.exp(-dt * 1.8);
+-    mouse.y *= Math.exp(-dt * 1.8);
+-    var prev = current, target = progress * opts.dive;
+-    current += (target - current) * (1 - Math.pow(0.94, k));
++    var prev = current, target = opts.dive * smooth(progress, 0, .87);
++    current += (target - current) * (1 - Math.pow(.88, k));
+@@ -209,2 +229,6 @@
+-    var e = 1 - Math.pow(0.95, k);
+-    mouse.sx += (mouse.x - mouse.sx) * e; mouse.sy += (mouse.y - mouse.sy) * e;
++    age = Math.min(3, age + dt);
++    idle = Math.min(3, idle + dt);
++    hoverTarget = 1 - smooth(idle, .28, 1.35);
++    var e = 1 - Math.pow(.925, k);
++    mouse.sx += (mouse.x * hoverTarget - mouse.sx) * e;
++    mouse.sy += (mouse.y * hoverTarget - mouse.sy) * e;
+@@ -219,0 +244 @@
++    coast = Math.max(coast, 2);
+@@ -223 +248 @@
+-  function still() { hover = hoverTarget = 0; time = 4; current = 0; vel = 0; mouse.sx = mouse.sy = mouse.x = mouse.y = 0; sections(); draw(); }
++  function still() { age = idle = 3; pendingPulse = false; hover = hoverTarget = 0; time = 4; current = 0; vel = 0; mouse.sx = mouse.sy = mouse.x = mouse.y = 0; sections(); draw(); }
+@@ -231 +256,6 @@
+-    if (paused || reduce || e.pointerType === "touch") return;
++    if (paused || reduce || (e.pointerType === "touch" && e.type !== "pointerdown")) return;
++    if (e.target.closest("button,a")) return;
++    if (age > .33 || e.type === "pointerdown") {
++      pendingPulse = true; age = 0;
++    }
++    idle = 0;
+@@ -233 +262,0 @@
+-    hoverTarget = .55;
+@@ -239 +268 @@
+-  function onLeave() { hoverTarget = 0; }
++  function onLeave() { idle = 1.35; hoverTarget = 0; }
+@@ -271,0 +301 @@
++    wrap.addEventListener("pointerdown", onMove);
+@@ -285,0 +316 @@
++      wrap.removeEventListener("pointerdown", onMove);
