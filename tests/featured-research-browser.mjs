@@ -20,7 +20,7 @@ export async function verifyFeaturedResearch({browser,origin}) {
       await drawing.evaluate(img=>img.decode());
       assert.ok(await drawing.evaluate(img=>img.naturalWidth>0 && img.width<=img.parentElement.clientWidth));
       assert.equal(await atlas.locator('a').first().getAttribute('href'),
-        'https://runchengxie.com/quant-alternative-data/projects.html?project=actuator' + (from === 'zh' ? '#zh' : ''));
+        'https://runchengxie.com/quant-fundamental-research/projects.html?project=actuator' + (from === 'zh' ? '#zh' : ''));
       assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
       const section=page.locator('.featured-research');
       assert.equal(await section.locator('article').count(),5);

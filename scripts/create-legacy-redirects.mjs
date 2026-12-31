@@ -36,15 +36,27 @@ function assertSafeSegment(segment, sourceFile) {
   }
 }
 
+function escapeScriptString(value) {
+  return JSON.stringify(String(value))
+    .replaceAll("<", "\\u003c")
+    .replaceAll(">", "\\u003e")
+    .replaceAll("&", "\\u0026")
+    .replaceAll("\u2028", "\\u2028")
+    .replaceAll("\u2029", "\\u2029");
+}
+
 function redirectDocument(target) {
   const safeTarget = escapeHtml(target);
+  const scriptTarget = escapeScriptString(target);
 
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width">
-    <meta http-equiv="refresh" content="0; url=${safeTarget}">
+    <meta name="robots" content="noindex">
+    <script>window.location.replace(${scriptTarget} + window.location.search + window.location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=${safeTarget}"></noscript>
     <link rel="canonical" href="${safeTarget}">
     <title>页面已迁移 · Runcheng</title>
   </head>
@@ -103,6 +115,50 @@ for (const filename of contentFiles) {
 await writeRedirect("about.html", "/zh/about/");
 await writeRedirect("blog.html", "/zh/blog/");
 redirectCount += 2;
+
+// Project Pages paths do not follow repository renames. Keep the former
+// research site's root and published HTML pages usable at their new home.
+const researchRoot = "/quant-fundamental-research/";
+const legacyResearchPages = [
+  "business-mix.html",
+  "cash-forecast.html",
+  "cash.html",
+  "changes.html",
+  "coverage.html",
+  "decade.html",
+  "discussion.html",
+  "exits.html",
+  "galaxy.html",
+  "gross-profit.html",
+  "growth.html",
+  "index.html",
+  "industry.html",
+  "inventory-mix.html",
+  "inventory.html",
+  "issue.html",
+  "jp-ledger.html",
+  "jp-reviews.html",
+  "kr-cash.html",
+  "profit-pairs.html",
+  "profit-ranks.html",
+  "profit-spreads.html",
+  "projects.html",
+  "rd-screen.html",
+  "rd-selection.html",
+  "reading.html",
+  "sales.html",
+  "spending.html",
+  "vintages.html",
+];
+
+for (const page of legacyResearchPages) {
+  if (!/^[a-z0-9-]+\.html$/.test(page)) {
+    throw new Error(`quant-alternative-data: invalid legacy page "${page}"`);
+  }
+  const target = page === "index.html" ? researchRoot : researchRoot + page;
+  await writeRedirect("quant-alternative-data/" + page, target);
+  redirectCount += 1;
+}
 
 await copyFile(
   path.join(outputDirectory, "sitemap-index.xml"),
