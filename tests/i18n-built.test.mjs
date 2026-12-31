@@ -113,7 +113,7 @@ test('featured research keeps one stable anchor and localized public sources', (
     const lead = section.match(/<article class="filing-study"[\s\S]*?<\/article>/)[0];
     assert.ok(section.indexOf(lead) < section.indexOf('data-featured="etf"'));
     for (const file of ['projects.html?project=actuator', 'industry.html', 'decade.html', 'vintages.html']) {
-      const target = 'https://runchengxie.com/quant-alternative-data/' + file + (locale === 'zh' ? '#zh' : '');
+      const target = 'https://runchengxie.com/quant-fundamental-research/' + file + (locale === 'zh' ? '#zh' : '');
       assert.ok(lead.includes('href="' + target + '"'), target);
     }
     for (const value of ['2024', '2025', '64', '57', locale === 'zh' ? '客户验收' : 'customer acceptance']) assert.ok(lead.includes(value));
